@@ -52,8 +52,8 @@ const projects = [
     work: '我负责展示软件的框架与独立开发，完成展前配置、裸眼 3D 视角校准和 AI 讲解语料调试，并在现场支持运行。',
     outcome: '数字角色的动作与大屏上的服务流程相互配合，用分步画面讲解医疗设备的服务与保障方案。',
     images: [
-      '数字角色与备件保障中心大屏联动',
-      '服务指挥中心的设备信息讲解',
+      '数字讲解员与服务指挥中心大屏联动',
+      '设备保障服务的分步讲解',
       '展会现场 · 转角屏上的裸眼 3D 角色',
     ],
   },
@@ -146,6 +146,20 @@ function openProject(p) {
     <h3>我负责的工作</h3><p>${p.work}</p>
     <h3>交付效果</h3><p>${p.outcome}</p>
     ${p.id === 'tour' ? `<div class="pipeline"><span>Unity 内容制作</span>${icon('arrow')}<span>构建与发布</span>${icon('arrow')}<span>多终端加载</span></div>` : ''}`
+  const clips = videos.filter((video) => video.project === p.id)
+  if (clips.length) {
+    const links = document.createElement('div')
+    links.className = 'project-films'
+    for (const clip of clips) {
+      const link = document.createElement('a')
+      link.href = '#film-' + clip.id
+      link.setAttribute('aria-haspopup', 'dialog')
+      link.innerHTML = icon('film-play')
+      link.append('播放短片 · ' + clip.name)
+      links.append(link)
+    }
+    $('.lead').after(links)
+  }
   let current = 0
   const image = $('.picture img')
   function show(index) {
@@ -174,7 +188,7 @@ function openProject(p) {
   dialog.scrollTop = 0
 }
 Array.from(cards.children).forEach((card, i) => (card.onclick = () => openProject(projects[i])))
-$('.close').onclick = () => dialog.close()
+$('#project .close').onclick = () => dialog.close()
 dialog.onclick = (e) => {
   if (e.target !== dialog) return
   const r = dialog.getBoundingClientRect()
@@ -211,11 +225,13 @@ document.querySelectorAll('[data-copy]').forEach(
   (button) =>
     (button.onclick = async () => {
       const notice = $('#notice')
+      const parent = button.closest('dialog') || document.body
+      parent.append(notice)
       try {
         await navigator.clipboard.writeText(button.dataset.copy)
         notice.textContent = button.getAttribute('aria-label').slice(2) + '已复制'
       } catch {
-        notice.textContent = '请长按或选中联系方式手动复制'
+        notice.textContent = button.id === 'film-copy' ? '请从地址栏复制短片链接' : '请长按或选中联系方式手动复制'
       }
       clearTimeout(noticeTimer)
       noticeTimer = setTimeout(() => (notice.textContent = ''), 2400)

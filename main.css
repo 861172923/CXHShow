@@ -427,22 +427,26 @@ small {
   margin-left: 10px;
   white-space: nowrap;
 }
-#filter {
+#filter,
+#film-types {
   display: flex;
   gap: 4px;
   flex-wrap: wrap;
 }
-#filter button {
+#filter button,
+#film-types button {
   border: 1px solid transparent;
   border-radius: 50px;
   padding: 6px 15px;
   color: var(--muted);
   font-size: 14px;
 }
-#filter button:hover {
+#filter button:hover,
+#film-types button:hover {
   color: white;
 }
-#filter button[aria-pressed='true'] {
+#filter button[aria-pressed='true'],
+#film-types button[aria-pressed='true'] {
   background: #5aefda13;
   color: var(--accent);
   border-color: #5aefda52;
@@ -660,7 +664,7 @@ footer {
   padding: 65px 0 30px;
 }
 .contacts {
-  gap: 7%;
+  gap: 3.5%;
   font-size: clamp(18px, 1.65vw, 28px);
   font-weight: 500;
   flex-wrap: wrap;
@@ -809,23 +813,28 @@ figcaption {
   margin-top: 20px;
 }
 
-#reel {
+#reel,
+#film {
   background: #05080c;
   max-width: 960px;
   width: 92vw;
 }
-#reel video {
+#reel video,
+#film video {
   display: block;
   width: 100%;
   max-height: 71svh;
 }
-#reel .close {
+#reel .close,
+#film .close {
   position: static;
   float: none;
+  flex-shrink: 0;
   margin: 0;
 }
 .reel-bar {
   display: flex;
+  gap: 12px;
   justify-content: space-between;
   align-items: center;
   padding: 12px 18px;
@@ -863,7 +872,8 @@ figcaption {
   .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  #filter button {
+  #filter button,
+  #film-types button {
     padding-inline: 12px;
     font-size: 13px;
   }
@@ -872,6 +882,16 @@ figcaption {
   }
   .section-head h2 small {
     font-size: 11px;
+  }
+}
+@media (min-width: 721px) and (max-width: 980px) {
+  .contacts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .contacts .button {
+    justify-self: start;
+    margin-left: 0;
   }
 }
 @media (max-width: 850px) {
@@ -900,9 +920,6 @@ figcaption {
   }
   .reel {
     padding: 20px;
-  }
-  .contacts .button {
-    margin-left: 0;
   }
 }
 @media (max-width: 720px) {
@@ -1141,6 +1158,7 @@ figcaption {
   .contacts .button {
     font-size: 14px;
     margin-top: 10px;
+    margin-left: 0;
   }
   .credit {
     margin-top: 34px;
@@ -1180,7 +1198,8 @@ figcaption {
     font-size: 12px;
     gap: 6px;
   }
-  #reel {
+  #reel,
+  #film {
     width: 96vw;
     max-width: 96vw;
   }
