@@ -109,6 +109,7 @@
 
   const player = $('#film')
   const video = $('#film video')
+  const caption = $('#film-caption')
   const figure = $('#album-view')
   const related = $('#related')
   const error = $('#film-error')
@@ -130,17 +131,46 @@
     related.append(button)
   }
 
-  function display(item) {
+  function setFilmHash(hash) {
+    history.replaceState(history.state, '', hash)
+    $('#film-copy').dataset.copy = location.href
+  }
+
+  function playVideo() {
+    video.play().catch((e) => {
+      if (!['NotAllowedError', 'AbortError'].includes(e.name)) error.hidden = false
+    })
+  }
+
+  function highlightChapter() {
+    const current = shown.chapters.findLastIndex(([start]) => video.currentTime >= start)
+    const links = caption.querySelectorAll('a')
+    if (links[current].hasAttribute('aria-current')) return
+    caption.querySelector('[aria-current]')?.removeAttribute('aria-current')
+    links[current].setAttribute('aria-current', 'time')
+  }
+
+  caption.onclick = (event) => {
+    const link = event.target.closest('a')
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return
+    event.preventDefault()
+    setFilmHash(link.hash)
+    video.currentTime = Number(link.dataset.start)
+    playVideo()
+  }
+
+  function display(item, start = 0) {
     shown = item
+    video.ontimeupdate = null
     player.classList.remove('portrait')
     $('#film-title').textContent = item.name
-    history.replaceState(history.state, '', (item.images ? '#album-' : '#film-') + item.id)
-    $('#film-copy').dataset.copy = location.href
+    setFilmHash((item.images ? '#album-' : '#film-') + item.id + (start ? '?t=' + start : ''))
     related.replaceChildren()
     error.hidden = true
     video.hidden = !!item.images
     figure.hidden = !item.images
-    $('#film-caption').hidden = !!item.images
+    caption.hidden = !!item.images
+    caption.classList.toggle('chapters', !!item.chapters)
     if (item.images) {
       stopVideo()
       nav.hidden = true
@@ -148,7 +178,12 @@
       showGallery(figure, item.images, (index) => `assets/photos/${item.id}-${index + 1}.jpg`)
       videos.filter((clip) => clip.album === item.id).forEach(addRelated)
     } else {
-      $('#film-caption').textContent = [item.source, item.caption].filter(Boolean).join(' · ')
+      if (item.chapters) {
+        caption.innerHTML = chapterLinks(item)
+        video.ontimeupdate = highlightChapter
+      } else {
+        caption.textContent = [item.source, item.caption].filter(Boolean).join(' · ')
+      }
       if (item.album) addRelated(albums.find((a) => a.id === item.album))
       if (item.project && !dialog.open) {
         const link = document.createElement('a')
@@ -171,9 +206,8 @@
       }
       video.poster = `assets/films/${item.id}.jpg`
       video.src = `assets/films/${item.id}.mp4`
-      video.play().catch((e) => {
-        if (!['NotAllowedError', 'AbortError'].includes(e.name)) error.hidden = false
-      })
+      if (start) video.currentTime = start
+      playVideo()
     }
     if (!player.open) player.showModal()
     else if (!player.contains(document.activeElement)) $('#film-copy').focus()
@@ -181,14 +215,15 @@
   }
 
   function openFromHash(event) {
-    const hash = location.hash === '#film-xr14b' ? '#film-xr14' : location.hash
+    const [hash, offset] = (location.hash === '#film-xr14b' ? '#film-xr14' : location.hash).split('?t=')
     if (!collection || hash === '#photos' || hash === '#videos') {
       switchCollection(hash === '#photos' || hash.startsWith('#album-') ? albums : videos)
     }
     const item = videos.find((v) => '#film-' + v.id === hash) || albums.find((a) => '#album-' + a.id === hash)
     if (item) {
       if (!event) history.replaceState({ directLink: true }, '')
-      display(item)
+      const chapter = item.chapters?.find(([start]) => String(start) === offset)
+      display(item, chapter?.[0])
     } else if (player.open) {
       player.close()
     }

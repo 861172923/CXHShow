@@ -7,13 +7,13 @@ const projects = [
     caption: '跨平台 XR 低代码创作与分发平台',
     tech: ['Unity SDK', 'EasyAR Mega', 'WPF / ADB'],
     examples: ['henan-hands', 'tower-live'],
-    intro: '我负责 Unity SDK、编辑器工具、启动器和分发助手的研发。<br>复用导航和数字人组件后，部分导览内容从制作到客户首次试用约需 <strong>1 至 2 天</strong>。',
+    intro: '我负责 Unity SDK、编辑器工具、启动器和分发助手的研发。工作人员在头显上登录后，选择空间、确认版本和路线即可启动导览。',
     features: [
-      ['低代码制作与导览', '内容团队在 Unity 里拖拽模板，配置点位、路线和讲解。展项可由距离、注视、触摸或媒体联动触发。数字人能带路、等候和到点讲解，也可接入语音问答。'],
+      ['启动器与现场切换', '一台头显可以切换账号和导览空间。启动器按所选版本加载内容，复用本地缓存。体验结束后，工作人员可用手柄调出菜单，重新配置空间或返回导览。'],
+      ['低代码制作', '内容团队在 Unity 里拖拽模板，配置点位、路线和讲解。展项可由距离、注视、触摸或媒体联动触发。数字人能带路、等候和到点讲解，也可接入语音问答。'],
       ['三种导览模式', '游客可自由探索或手动选点。自动导览优先带游客前往最近的未体验点位。我用依赖注入分离点位与寻路服务，本地或云端点位都可搭配本地 A* 寻路或在线导航。'],
       ['跨平台 SDK', '我将 EasyAR Mega 空间定位、导览逻辑与设备适配分层，用 XRI 和 XR Hands 统一手势、手柄射线与注视输入，并针对不同设备的视场角调整显示。'],
-      ['多设备内容复用', 'Android 与 iOS 分别构建。已适配的 Android 手机、平板及 PICO、XREAL、Rokid 客户端可以共用一份热更新内容，换设备时无需重写路线和讲解逻辑。'],
-      ['热更新与版本管理', '我用 HybridCLR、YooAsset 和 Addressables 实现热更新，常规内容调整无需重装应用。AI 可调用编辑器接口生成配置、构建和增量上传。启动器支持切换空间，平台区分开发版、体验版和线上版，支持回滚。'],
+      ['热更新与版本管理', '我用 HybridCLR、YooAsset 和 Addressables 实现热更新，常规内容调整无需重装应用。AI 可调用编辑器接口生成配置、构建和增量上传。平台区分开发版、体验版和线上版，支持回滚。'],
       ['元游分发助手', '场馆网络不稳定时，逐台下载资源会耽误联调。我用 C#、WPF 和 ADB 开发桌面工具，进场前就能批量安装 APK、下发配置和预装资源，现场还能投屏和导出设备诊断包。'],
     ],
     images: albums.find((album) => album.id === 'tour-tools').images,
@@ -240,8 +240,15 @@ function showGallery(figure, captions, src) {
   show(0)
 }
 
+function chapterLinks(clip) {
+  return clip.chapters.map(([start, label]) => `
+    <a href="#film-${clip.id}${start ? '?t=' + start : ''}" data-start="${start}">
+      <span>00:${String(start).padStart(2, '0')}</span>${label}${icon('film-play')}
+    </a>`).join('')
+}
+
 function tourDetail(p) {
-  const demos = p.clips.filter((v) => v.project === p.id)
+  const [client, ...tools] = p.clips.filter((v) => v.project === p.id)
   const cases = p.clips.filter((v) => v.project !== p.id)
   const preview = (v) => `
     <span class="cover">
@@ -251,16 +258,24 @@ function tourDetail(p) {
   return `
     <p class="tour-subtitle">${p.caption}</p>
     <p class="lead">${p.intro}</p>
+    <div class="tour-main">
+      <a class="cover" href="#film-${client.id}" aria-haspopup="dialog" aria-label="播放元游客户端实录，从登录到导览">
+        <img src="${shot(p, 0)}" alt="在启动器中选择空间，跟随数字向导前往目标点">
+        <strong>${icon('film-play')}从登录到导览<span>${client.duration} 秒</span></strong>
+      </a>
+      <div class="chapters" role="group" aria-label="按章节播放客户端实录">${chapterLinks(client)}</div>
+    </div>
     <div class="tour-heading">
-      <h3>平台演示</h3>
+      <h3>制作与分发</h3>
       <a class="album-link" href="#album-tour-tools" aria-haspopup="dialog">${icon('layers')}分发助手截图 · ${p.images.length} 张</a>
     </div>
     <div class="tour-demos">
-      ${demos.map((v) => `
+      ${tools.map((v) => `
         <a href="#film-${v.id}" aria-haspopup="dialog" aria-label="播放短片 · ${v.name}">
           ${preview(v)}${v.name.split(' · ')[1]}
         </a>`).join('')}
     </div>
+    <p class="tour-result">复用导航和数字人组件后，部分导览内容从制作到客户首次试用约需 <strong>1 至 2 天</strong>。Android 与 iOS 分别构建，已适配的 Android 手机、平板及 PICO、XREAL、Rokid 客户端可共用同一份热更新内容。</p>
     <div class="tour-features">
       ${p.features.map(([title, text]) => `<section><h3>${title}</h3><p>${text}</p></section>`).join('')}
     </div>

@@ -1,10 +1,19 @@
 const videos = [
-  { id: 'tour-client', project: 'tour', name: '元游 · 头显导览体验', type: 'XR 平台', source: '客户端实录', keywords: 'MetaTour 低代码 手势 导航 数字人 空间定位', caption: '用手指点选「开始导览」，跟随熊猫走到标记点，触发地图和室内全景，再沿金色路线走到室外。', duration: 24.9 },
+  {
+    id: 'tour-client', project: 'tour', name: '元游 · 从登录到导览', type: 'XR 平台', source: '头显客户端实录',
+    keywords: 'MetaTour 启动器 低代码 手势 导航 数字人 空间定位 账号登录 选择空间 版本确认 路线 工作人员菜单',
+    caption: '用历史账号登录，选择空间，确认线上版本和导览路线。环视定位后跟随熊猫参观，结束后调出工作人员菜单。',
+    duration: 60,
+    chapters: [
+      [0, '账号登录'], [6, '选择空间'], [11, '版本与路线'],
+      [18, '定位与启动'], [29, '实景导览'], [52, '现场管理'],
+    ],
+  },
   { id: 'tour-editor', project: 'tour', name: '元游 · 编辑器测试', type: 'XR 平台', source: 'Unity 编辑器', keywords: 'MetaTour 低代码 内容制作 XR Device Simulator 手柄 射线 SDK', caption: '在 XR 设备模拟器里选择路线，跟随熊猫抵达不同点位，检查地图和戏台能否按顺序出现。', duration: 20.35 },
-  { id: 'henan-hands', project: 'henan', name: '河南博物院 · 文物手势互动', type: 'AR 导览', source: '视+AR 公开实录', keywords: '河南省博 河南省博物院 河南省博物馆 元游 MetaTour EasyAR 虢季甬钟', caption: '敲响铜钟，翻掌埋下温县盟书，再拨动琴弦、将花枝插入瓷瓶。', duration: 23.67 },
-  { id: 'tower-live', project: 'tower', name: '黄鹤楼 · AR 导览现场实拍', type: 'AR 导览', source: '视+AR 视频号', keywords: '黄河楼 元游 MetaTour EasyAR XREAL 古今对照', caption: '跟着骑鹤仙人沿金色路线入楼，看盛唐诗人在壁画前现身。登上五楼，对照《江汉揽胜图》远眺今天的武汉。', duration: 14.8 },
   { id: 'tour-upload', project: 'tour', name: '元游 · 构建与上传', type: 'XR 平台', source: 'Unity 编辑器', keywords: 'MetaTour 内容上传 SDK 热更新 版本管理 HybridCLR YooAsset Addressables', caption: '选择 Android 目标版本，构建并上传热更新资源。进度条同步显示并发数和剩余时间，完成后提示执行成功。', duration: 22.7 },
   { id: 'tour-deploy', project: 'tour', name: '元游 · 分发助手', type: 'XR 平台', source: '桌面工具', keywords: 'MetaTour C# WPF ADB 设备管理 批量部署 热更新 弱网', caption: '从账号配置切换到 YooAsset 资源同步，再查看 APK 批量安装、日志提取和实时投屏入口。', duration: 19.3, album: 'tour-tools' },
+  { id: 'henan-hands', project: 'henan', name: '河南博物院 · 文物手势互动', type: 'AR 导览', source: '视+AR 公开实录', keywords: '河南省博 河南省博物院 河南省博物馆 元游 MetaTour EasyAR 虢季甬钟', caption: '敲响铜钟，翻掌埋下温县盟书，再拨动琴弦、将花枝插入瓷瓶。', duration: 23.67 },
+  { id: 'tower-live', project: 'tower', name: '黄鹤楼 · AR 导览现场实拍', type: 'AR 导览', source: '视+AR 视频号', keywords: '黄河楼 元游 MetaTour EasyAR XREAL 古今对照', caption: '跟着骑鹤仙人沿金色路线入楼，看盛唐诗人在壁画前现身。登上五楼，对照《江汉揽胜图》远眺今天的武汉。', duration: 14.8 },
   { id: 'tower-guide', project: 'tower', name: '黄鹤楼 · 骑鹤仙人引路', type: 'AR 导览', source: '开发演示', keywords: '黄河楼 元游 MetaTour EasyAR XREAL Unity 导航 2026', caption: '启动导览，跟随骑鹤仙人沿金色路线前进，转弯、登阶，抵达目标点。', duration: 28.95 },
   { id: 'xr14', keywords: 'BD CIIE 户外 AR 手势测试 进博会 AR 人体演示', name: '进博会 MR 麻醉手术演示', type: 'XR 与空间计算', caption: '碧迪医疗 2022 年数字化展项。实景叠加人体结构，户外手势测试展示手术步骤与结果。', duration: 24.5 },
   { id: 'media13', name: '药明生物展厅影像墙', type: '多媒体交互', caption: '人脸识别框跟随访客，Kinect 提取人像，再合成工厂和城市背景。', duration: 15.5, album: 'wuxi', project: 'wuxi' },

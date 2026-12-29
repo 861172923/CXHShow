@@ -856,9 +856,84 @@ figcaption:last-child {
   font-size: 17px;
   margin: -6px 0 12px;
 }
-.lead strong {
+.tour-result strong {
   color: var(--accent);
   white-space: nowrap;
+}
+.tour-main {
+  display: grid;
+  grid-template-columns: 1.74fr 1fr;
+  margin-top: 20px;
+  overflow: hidden;
+  background: #0a1019;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.tour-main strong {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 48px 18px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: linear-gradient(transparent, #060b12e6);
+  font-size: 18px;
+}
+.tour-main strong svg {
+  color: #082028;
+  background: var(--accent);
+  padding: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.tour-main strong span {
+  margin-left: auto;
+  font-size: 13px;
+}
+.chapters:not([hidden]) {
+  display: grid;
+  align-content: center;
+  padding: 10px;
+  font-size: 14px;
+}
+.chapters a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 13px;
+  border-radius: 6px;
+  color: #dce7f2;
+}
+.chapters a span {
+  color: var(--accent);
+  font: 13px var(--mono);
+}
+.chapters a svg {
+  margin-left: auto;
+  width: 12px;
+  opacity: .55;
+}
+.chapters a:hover,
+.chapters a[aria-current] {
+  background: #60edda16;
+  color: var(--accent);
+}
+.chapters a[aria-current] svg {
+  opacity: 1;
+}
+@media (min-width: 721px) {
+  .tour-main .chapters {
+    grid-auto-rows: 1fr;
+  }
+  .tour-main .chapters a {
+    padding-block: 4px;
+  }
+}
+.detail .tour-result {
+  max-width: none;
+  margin-top: 18px;
+  color: #d4e0ed;
 }
 .tour-heading {
   display: flex;
@@ -878,7 +953,7 @@ figcaption:last-child {
   gap: 20px 28px;
 }
 .tour-demos {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   font-size: 14px;
   font-weight: 550;
@@ -890,6 +965,7 @@ figcaption:last-child {
   border-radius: 9px;
   margin-bottom: 7px;
 }
+.tour-main a:hover img,
 .tour-demos a:hover img,
 .tour-cases a:hover img {
   transform: scale(1.05);
@@ -1314,7 +1390,33 @@ figcaption:last-child {
   .detail:has(.tour-demos) {
     background-size: auto, auto, auto 184px;
   }
-  .lead br {
+  .tour-main {
+    grid-template-columns: 1fr;
+    margin-top: 16px;
+  }
+  .tour-main strong {
+    gap: 9px;
+    padding: 36px 12px 11px;
+    font-size: 16px;
+  }
+  .tour-main strong svg {
+    width: 33px;
+    height: 33px;
+    padding: 8px;
+  }
+  .chapters:not([hidden]) {
+    grid-template-columns: 1fr 1fr;
+    padding: 6px;
+  }
+  .chapters a {
+    gap: 7px;
+    padding: 9px 6px;
+    font-size: 13px;
+  }
+  .chapters a span {
+    font-size: 11px;
+  }
+  .chapters a svg {
     display: none;
   }
   .detail .tour-subtitle {
@@ -1327,7 +1429,17 @@ figcaption:last-child {
     font-size: 13px;
   }
   .tour-demos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 13px;
+    gap: 8px;
+  }
+  .tour-demos .cover {
+    aspect-ratio: 4 / 3;
+  }
+  .tour-demos .count {
+    right: 3px;
+    bottom: 3px;
+    padding: 2px 4px;
+    gap: 3px;
   }
   .tour-features,
   .tour-cases {

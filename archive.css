@@ -258,6 +258,12 @@
 #film-error {
   color: #ffbfa8;
 }
+#film #film-caption.chapters {
+  padding: 0;
+  margin: 10px 12px;
+  text-align: left;
+  line-height: 1.5;
+}
 #film .film-nav {
   padding: 0 12px 18px;
 }
@@ -299,6 +305,17 @@ dialog #notice:not(:empty) {
     margin: 14px 24px;
     text-align: left;
     line-height: 1.85;
+  }
+  #film.portrait .chapters a {
+    padding-block: clamp(3px, 8svh - 37px, 9px);
+  }
+}
+@media (min-width: 561px) and (max-width: 759px) and (min-height: 501px) {
+  #film:has(.chapters) video {
+    max-height: min(62svh, 90svh - 270px);
+  }
+  #film-caption.chapters {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 @media (max-width: 1100px) {
@@ -440,6 +457,11 @@ dialog #notice:not(:empty) {
   }
 }
 @media (max-width: 350px) {
+  .chapters a {
+    padding-inline: 3px;
+    font-size: 12px;
+    gap: 5px;
+  }
   .archive-link a {
     gap: 4px;
     font-size: 12px;
@@ -457,6 +479,17 @@ dialog #notice:not(:empty) {
   }
 }
 @media (min-width: 540px) and (max-height: 500px) {
+  #film #film-caption.chapters {
+    grid-template-columns: 1fr;
+    margin: 0 8px;
+  }
+  #film-caption.chapters a {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+  #film-caption.chapters a svg {
+    display: block;
+  }
   #film[open] {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 216px;
@@ -519,5 +552,16 @@ dialog #notice:not(:empty) {
   }
   #film .button svg {
     display: none;
+  }
+}
+@media (min-width: 540px) and (max-height: 375px) {
+  #film:has(.chapters) .reel-bar {
+    padding-block: 5px;
+  }
+  #film-caption.chapters a {
+    padding-block: 2px;
+  }
+  #film:has(.chapters) .film-nav {
+    padding-bottom: 3px;
   }
 }
