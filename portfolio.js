@@ -4,14 +4,19 @@ const projects = [
     type: 'XR 平台',
     name: '元游 MetaTour',
     year: '2025 — 至今',
-    caption: 'XR 内容制作 SDK 与多设备发布',
-    tech: ['Unity SDK', 'HybridCLR', 'EasyAR Mega'],
+    caption: '跨平台 XR 低代码创作与分发平台',
+    tech: ['Unity SDK', 'EasyAR Mega', 'WPF / ADB'],
     examples: ['henan-hands', 'tower-live'],
-    intro: '同一条导览路线要在手机和不同品牌的眼镜上运行。内容改动一次，现场的设备也要跟着更新。',
-    work: '我负责 Unity SDK 框架、编辑器工具和启动器版本流程。把导航、点位、手势与手柄输入、数字人和语音等能力封装到 SDK，业务脚本可以复用相同的接口。',
-    outcome:
-      '开发者在编辑器里构建和上传内容，按账号、空间和版本测试与发布。终端可以更新内容或回到历史版本，减少了现场重装应用的次数。手机、PICO、XREAL 和 Rokid 可复用业务逻辑，各平台仍分别构建。',
-    images: ['元游空间路线示意 · 原创概念图'],
+    intro: '我负责 Unity SDK、编辑器工具、启动器和分发助手的研发。<br>复用导航和数字人组件后，部分导览内容从制作到客户首次试用约需 <strong>1 至 2 天</strong>。',
+    features: [
+      ['低代码制作与导览', '内容团队在 Unity 里拖拽模板，配置点位、路线和讲解。展项可由距离、注视、触摸或媒体联动触发。数字人能带路、等候和到点讲解，也可接入语音问答。'],
+      ['三种导览模式', '游客可自由探索或手动选点。自动导览优先带游客前往最近的未体验点位。我用依赖注入分离点位与寻路服务，本地或云端点位都可搭配本地 A* 寻路或在线导航。'],
+      ['跨平台 SDK', '我将 EasyAR Mega 空间定位、导览逻辑与设备适配分层，用 XRI 和 XR Hands 统一手势、手柄射线与注视输入，并针对不同设备的视场角调整显示。'],
+      ['多设备内容复用', 'Android 与 iOS 分别构建。已适配的 Android 手机、平板及 PICO、XREAL、Rokid 客户端可以共用一份热更新内容，换设备时无需重写路线和讲解逻辑。'],
+      ['热更新与版本管理', '我用 HybridCLR、YooAsset 和 Addressables 实现热更新，常规内容调整无需重装应用。AI 可调用编辑器接口生成配置、构建和增量上传。启动器支持切换空间，平台区分开发版、体验版和线上版，支持回滚。'],
+      ['元游分发助手', '场馆网络不稳定时，逐台下载资源会耽误联调。我用 C#、WPF 和 ADB 开发桌面工具，进场前就能批量安装 APK、下发配置和预装资源，现场还能投屏和导出设备诊断包。'],
+    ],
+    images: albums.find((album) => album.id === 'tour-tools').images,
   },
   {
     id: 'henan',
@@ -21,7 +26,7 @@ const projects = [
     caption: '把文物拆解、手势互动和历史场景放回展厅',
     tech: ['Unity', 'EasyAR Mega', 'MetaTour'],
     intro: '在展柜前，观众摊开手掌托起温县盟书，再翻转手掌，模拟古人将盟书埋入地下。走到下一个展区，眼前的场景随之改变。',
-    work: '我参与 Unity 端的文物 AR 展示、空间叙事和交互开发，配合团队核对展厅点位，在现场验证内容出现的位置和操作反馈。',
+    work: '我参与 Unity 端的文物展示和手势交互开发，和团队逐个核对展柜点位，验证内容出现的位置与操作反馈。我还调整了手机端的路线和点位菜单，记录每个点位的体验状态。',
     outcome: '同一段参观路线串起了器物细节和历史场景。观众既能看清跽坐人铜灯的结构，也能看到先民生活的场景在展厅里展开。',
     images: [
       '展厅中的治水场景，光影沿着真实地面展开',
@@ -48,7 +53,7 @@ const projects = [
     caption: '骑鹤仙人引路，沿登楼路线触发历史场景',
     tech: ['MetaTour', 'EasyAR Mega', 'XREAL'],
     intro: '游客戴上 AR 眼镜，跟随金色路线登楼。到了壁画前，画中人物出现。登高远眺时，历史画卷和今天的武汉出现在同一视野里。',
-    work: '我参与 Unity 端的路线指引、点位触发、数字向导和历史内容展示开发。现场配合 EasyAR Mega 定位，在 XREAL Air 2 Ultra 上联调元游的导览流程。',
+    work: '我参与路线指引、点位触发、数字向导和历史内容展示开发。现场配合 EasyAR Mega 定位，戴上 XREAL Air 2 Ultra，沿楼内通道和楼梯逐段校准骑鹤仙人的路线与停留点。',
     outcome: '导览根据游客的位置和朝向展示对应内容。骑鹤仙人、壁画解读、诗词人物和古今对照沿楼层衔接起来。',
     images: [
       '游客在壁画前通过 AR 眼镜观看骑鹤仙人',
@@ -155,11 +160,11 @@ const projects = [
 
 const $ = (selector) => document.querySelector(selector)
 const icon = (name) => `<svg aria-hidden="true"><use href="#${name}"/></svg>`
-const shot = (project, index) =>
-  project.id === 'tour' ? 'assets/metatour.jpg' : `assets/shots/${project.id}-${index + 1}.jpg`
+const shot = (project, index) => `assets/shots/${project.id}-${index + 1}.jpg`
 const tags = (p) => p.tech.map((t) => `<span>${t}</span>`).join('')
 for (const p of projects) {
-  p.clips = videos.filter((v) => v.project === p.id || p.examples?.includes(v.id))
+  p.clips = videos.filter((v) => v.project === p.id)
+  if (p.examples) p.clips.push(...videos.filter((v) => p.examples.includes(v.id)))
 }
 const cards = $('.cards')
 cards.innerHTML = projects
@@ -168,7 +173,6 @@ cards.innerHTML = projects
   <a class="card" href="#project-${p.id}" aria-haspopup="dialog" aria-label="查看${p.name}">
     <span class="cover">
       <img src="${shot(p, 0)}" alt="" loading="lazy">
-      ${p.id === 'tour' ? '<span class="illustration">概念封面</span>' : ''}
       <span class="count">
         ${p.clips.length ? icon('film-play') + p.clips.length + ' 条短片' : ''}
         ${p.images.length > 1 ? icon('layers') + p.images.length + ' 张图' : ''}
@@ -236,19 +240,53 @@ function showGallery(figure, captions, src) {
   show(0)
 }
 
-let currentProject
-function openProject(p) {
-  currentProject = p
-  $('#project-copy').dataset.copy = location.href
-  detail.innerHTML = `
-    <p class="category">${[p.type, p.year].filter(Boolean).join(' · ')}</p>
-    <h2 id="project-title">${p.name}</h2>
+function tourDetail(p) {
+  const demos = p.clips.filter((v) => v.project === p.id)
+  const cases = p.clips.filter((v) => v.project !== p.id)
+  const preview = (v) => `
+    <span class="cover">
+      <img src="assets/films/${v.id}.jpg" alt="">
+      <span class="count">${icon('film-play')}${Math.round(v.duration)} 秒</span>
+    </span>`
+  return `
+    <p class="tour-subtitle">${p.caption}</p>
+    <p class="lead">${p.intro}</p>
+    <div class="tour-heading">
+      <h3>平台演示</h3>
+      <a class="album-link" href="#album-tour-tools" aria-haspopup="dialog">${icon('layers')}分发助手截图 · ${p.images.length} 张</a>
+    </div>
+    <div class="tour-demos">
+      ${demos.map((v) => `
+        <a href="#film-${v.id}" aria-haspopup="dialog" aria-label="播放短片 · ${v.name}">
+          ${preview(v)}${v.name.split(' · ')[1]}
+        </a>`).join('')}
+    </div>
+    <div class="tour-features">
+      ${p.features.map(([title, text]) => `<section><h3>${title}</h3><p>${text}</p></section>`).join('')}
+    </div>
+    <h3>落地项目</h3>
+    <div class="tour-cases">
+      ${cases.map((clip) => {
+        const project = projects.find((item) => item.id === clip.project)
+        return `
+          <div>
+            <a href="#film-${clip.id}" aria-label="播放短片 · ${clip.name}" aria-haspopup="dialog">
+              ${preview(clip)}
+            </a>
+            <a class="album-link" href="#project-${project.id}">${project.name}${icon('arrow')}</a>
+            <p>${project.caption}</p>
+          </div>`
+      }).join('')}
+    </div>`
+}
+
+function projectDetail(p) {
+  detail.insertAdjacentHTML('beforeend', `
     <p class="lead">${p.intro}</p>
     <figure></figure>
     <div class="tags">${tags(p)}</div>
     <h3>我负责的工作</h3><p>${p.work}</p>
-    <h3>交付效果</h3><p>${p.outcome}</p>
-    ${p.id === 'tour' ? `<div class="pipeline"><span>Unity 内容制作</span>${icon('arrow')}<span>构建与发布</span>${icon('arrow')}<span>多终端加载</span></div>` : ''}`
+    <h3>交付效果</h3><p>${p.outcome}</p>`)
   const clips = p.clips
   if (clips.length) {
     const links = document.createElement('div')
@@ -282,14 +320,39 @@ function openProject(p) {
     ).join('')
     detail.append(sources)
   }
-  dialog.showModal()
+}
+
+let currentProject
+function openProject(p) {
+  currentProject = p
+  $('#project-copy').dataset.copy = location.href
+  const context = p.type === 'AR 导览' ? `<a href="#project-tour">${p.year}${icon('external')}</a>` : p.year
+  detail.innerHTML = `
+    <p class="category">${[p.type, context].filter(Boolean).join(' · ')}</p>
+    <h2 id="project-title">${p.name}</h2>`
+  if (p.id === 'tour') {
+    dialog.onkeydown = null
+    detail.insertAdjacentHTML('beforeend', tourDetail(p))
+  } else {
+    projectDetail(p)
+  }
+  if (!dialog.open) dialog.showModal()
+  else $('#project .close').focus({ preventScroll: true })
   dialog.scrollTop = 0
 }
 let directProject
+let projectDepth
 function projectFromHash(event) {
   const project = projects.find((p) => location.hash === '#project-' + p.id)
-  if (project && !dialog.open) {
-    directProject = !event
+  if (project && (!dialog.open || currentProject !== project)) {
+    // 浏览器返回可逐个回看项目，关闭按钮则一次退出项目详情。
+    if (!dialog.open) {
+      directProject = !event
+      projectDepth = 1
+    } else {
+      projectDepth = history.state?.projectDepth ?? projectDepth + 1
+    }
+    history.replaceState({ projectDepth }, '')
     openProject(project)
   }
   if (dialog.open && !project && !/^#(film|album)-/.test(location.hash)) dialog.close()
@@ -299,7 +362,7 @@ projectFromHash()
 dialog.onclose = () => {
   if (!location.hash.startsWith('#project-')) return
   if (!directProject) {
-    history.back()
+    history.go(-projectDepth)
     return
   }
   const link = cards.querySelector(`[href="${location.hash}"]`)

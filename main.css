@@ -114,7 +114,6 @@ nav,
 .tags,
 .controls,
 .count,
-.pipeline,
 .category,
 .reel h3,
 .eyebrow,
@@ -483,8 +482,7 @@ small {
 .card:hover img {
   transform: scale(1.05);
 }
-.count,
-.illustration {
+.count {
   position: absolute;
   bottom: 13px;
   right: 14px;
@@ -496,11 +494,6 @@ small {
   border-radius: 5px;
   color: #effaff;
   gap: 6px;
-}
-.illustration {
-  right: auto;
-  left: 14px;
-  color: #d7dde9;
 }
 .count svg + svg {
   margin-left: 6px;
@@ -840,12 +833,93 @@ figcaption:last-child {
 .prev svg {
   transform: rotate(180deg);
 }
-.pipeline {
-  gap: 14px;
+.category a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  letter-spacing: normal;
+}
+.category a:hover,
+.tour-demos a:hover {
   color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.detail:has(.tour-demos) {
+  background:
+    linear-gradient(to bottom, transparent, #0e1621 184px),
+    linear-gradient(to left, #0e1621a8, #0e162168 145px, #0e1621 430px),
+    url(assets/metatour.jpg) top right / auto 245px no-repeat;
+}
+.detail .tour-subtitle {
+  color: var(--ink);
+  font-size: 17px;
+  margin: -6px 0 12px;
+}
+.lead strong {
+  color: var(--accent);
+  white-space: nowrap;
+}
+.tour-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 24px 0 12px;
+}
+.tour-heading :is(h3, a),
+.tour-features h3 {
+  margin: 0;
+}
+.tour-demos,
+.tour-features,
+.tour-cases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 28px;
+}
+.tour-demos {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
   font-size: 14px;
-  flex-wrap: wrap;
-  margin-top: 20px;
+  font-weight: 550;
+}
+.tour-cases a:first-child {
+  display: block;
+}
+:is(.tour-demos, .tour-cases) .cover {
+  border-radius: 9px;
+  margin-bottom: 7px;
+}
+.tour-demos a:hover img,
+.tour-cases a:hover img {
+  transform: scale(1.05);
+}
+:is(.tour-demos, .tour-cases) .count {
+  right: 7px;
+  bottom: 7px;
+  padding: 3px 6px;
+}
+.tour-features {
+  margin-top: 24px;
+}
+.tour-features section {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.tour-features h3::before {
+  content: '';
+  display: inline-block;
+  height: 0.84em;
+  width: 3px;
+  border-radius: 2px;
+  margin-right: 9px;
+  background: var(--accent);
+}
+.tour-features p,
+.tour-cases p {
+  font-size: 14px;
+  margin-top: 6px;
+  line-height: 1.8;
 }
 
 #reel,
@@ -1116,8 +1190,7 @@ figcaption:last-child {
   .card-copy {
     padding: 17px 18px 19px;
   }
-  .count,
-  .illustration {
+  .count {
     font-size: 10px;
   }
   .card-copy strong {
@@ -1238,9 +1311,31 @@ figcaption:last-child {
   figure {
     margin: 16px 0;
   }
-  .pipeline {
-    font-size: 12px;
-    gap: 6px;
+  .detail:has(.tour-demos) {
+    background-size: auto, auto, auto 184px;
+  }
+  .lead br {
+    display: none;
+  }
+  .detail .tour-subtitle {
+    font-size: 15px;
+  }
+  .tour-heading {
+    margin-top: 18px;
+  }
+  .tour-heading .album-link {
+    font-size: 13px;
+  }
+  .tour-demos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tour-features,
+  .tour-cases {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .tour-features section {
+    padding-top: 12px;
   }
   #reel,
   #film {
@@ -1248,7 +1343,7 @@ figcaption:last-child {
     max-width: 96vw;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 389px) {
   .summary br {
     display: none;
   }

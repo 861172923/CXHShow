@@ -125,7 +125,7 @@
   function addRelated(item) {
     const button = document.createElement('button')
     button.innerHTML = item.images ? icon('layers') : icon('film-play')
-    button.append(item.images ? `现场照片 · ${item.images.length} 张` : '播放短片 · ' + item.name)
+    button.append(item.images ? `${item.id === 'tour-tools' ? '界面截图' : '现场照片'} · ${item.images.length} 张` : '播放短片 · ' + item.name)
     button.onclick = () => display(item)
     related.append(button)
   }
@@ -200,7 +200,7 @@
   player.onclick = (event) => {
     if (event.target === player) player.close()
   }
-  video.onloadedmetadata = () => player.classList.toggle('portrait', video.videoHeight > video.videoWidth)
+  video.onloadedmetadata = () => player.classList.toggle('portrait', video.videoHeight >= video.videoWidth)
   video.onerror = () => (error.hidden = false)
   player.onclose = () => {
     stopVideo()
