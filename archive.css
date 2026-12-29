@@ -162,6 +162,10 @@
   right: 9px;
   font-size: 12px;
 }
+.film[href='#album-passes'] .cover img {
+  object-fit: contain;
+  transform: none;
+}
 .film-copy {
   display: grid;
   gap: 5px;
@@ -381,7 +385,8 @@ dialog #notice:not(:empty) {
   }
 }
 @media (max-width: 560px) and (orientation: portrait) {
-  #album-view[data-album='awards'] .picture {
+  #album-view[data-album='awards'] .picture,
+  #album-view[data-album='passes'] .picture {
     height: min(128vw, 90svh - 196px);
   }
 }
