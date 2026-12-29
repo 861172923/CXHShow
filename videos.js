@@ -1,14 +1,20 @@
 const videos = [
+  { id: 'henan-hands', project: 'henan', name: '河南博物院 · 文物手势互动', type: 'AR 导览', source: '视+AR 公开实录', keywords: '河南省博 河南省博物院 河南省博物馆 元游 MetaTour EasyAR 虢季甬钟', caption: '敲响铜钟，翻掌埋下温县盟书，再拨动琴弦、将花枝插入瓷瓶。', duration: 23.67 },
+  { id: 'tower-guide', project: 'tower', name: '黄鹤楼 · 骑鹤仙人引路', type: 'AR 导览', source: '开发演示', keywords: '黄河楼 元游 MetaTour EasyAR XREAL Unity 导航 2026', caption: '启动导览，跟随骑鹤仙人沿金色路线前进，转弯、登阶，抵达目标点。', duration: 28.95 },
   { id: 'xr14', keywords: 'BD CIIE 户外 AR 手势测试 进博会 AR 人体演示', name: '进博会 MR 麻醉手术演示', type: 'XR 与空间计算', caption: '碧迪医疗 2022 年数字化展项。实景叠加人体结构，户外手势测试展示手术步骤与结果。', duration: 24.5 },
   { id: 'media13', name: '药明生物展厅影像墙', type: '多媒体交互', caption: '人脸识别框跟随访客，Kinect 提取人像，再合成工厂和城市背景。', duration: 15.5, album: 'wuxi', project: 'wuxi' },
   { id: 'wall02', keywords: '施耐德创新峰会投影 投影雷达交互 可视化', name: '施耐德创新峰会 · 智能安全酒店', type: '雷达与投影', caption: '雷达识别触碰位置，投影展示酒店传感器、温控和客房控制系统。', duration: 16.8, album: 'hotel' },
   { id: 'web05', name: '广汽丰田线上展厅', type: 'Web3D 与全景', caption: '切换车漆、点选热点打开车门，再进入座舱查看内饰。', duration: 13.21, project: 'car' },
+  { id: 'tower-cloud', project: 'tower', name: '黄鹤楼 · 云雾与楼体光影', type: 'AR 导览', source: '开发演示', keywords: '黄河楼 元游 MetaTour EasyAR Unity 楼体特效 2026', caption: '云雾散开，金色光线勾勒出飞檐。转动视角，楼体两侧浮现诗句。', duration: 18.05 },
+  { id: 'henan-story', project: 'henan', name: '河南博物院 · 展厅里的历史场景', type: 'AR 导览', source: '视+AR 公开实录', keywords: '河南省博 河南省博物院 河南省博物馆 元游 MetaTour EasyAR', caption: '戴上 AR 眼镜，走过史前森林和冰川，看先民生火与大禹治水。', duration: 23.38 },
   { id: 'media09', keywords: 'BD 医疗体感互动 碧迪', name: '2021 年 CMEF BD 医疗 Kinect 体感', type: '多媒体交互', caption: '现场人员在屏幕前抬手、转身，测试 Kinect 对动作的响应。', duration: 12.92 },
   { id: 'mix05', name: '圣戈班展厅投影', type: '展会与展厅', caption: '从展墙全景走近互动地图，点选区域，查看业务分布和节能数据。', duration: 21.17 },
   { id: 'xr03', name: 'Vision Pro 手势拆装', type: 'XR 与空间计算', caption: '用手掀开透明上盖，捏取圆盘，再把部件放回设备。', duration: 14.79 },
   { id: 'media02', name: '2024 年 CMEF 互动沙盘', type: '多媒体交互', caption: '实体楼体、台面和背屏依次亮起，演示影像设备的数据处理流程。', duration: 17.58, album: 'cmef' },
   { id: 'wall05', name: '上海城市规划展示馆', type: '雷达与投影', caption: '观众触碰墙上的城市线稿，雷达识别位置并触发局部投影。', duration: 19.33, project: 'wall' },
   { id: 'xr04', name: 'Vision Pro 智慧医疗', type: 'XR 与空间计算', caption: '从医院楼体进入科室，捏合手指，在 MR 沙盘上选择急救服务节点。', duration: 20.54, project: 'xr' },
+  { id: 'henan-relics', project: 'henan', name: '河南博物院 · 文物动起来', type: 'AR 导览', source: '视+AR 公开实录', keywords: '河南省博 河南省博物院 河南省博物馆 元游 MetaTour EasyAR 文物活化', caption: '飞鸟化作古文字，伸手时金色光点聚成羊形器物，骑马俑从展柜前奔过。', duration: 16.67 },
+  { id: 'tower-scan', project: 'tower', name: '黄鹤楼 · 三维实景漫游', type: 'AR 导览', source: '其域创新公开案例', keywords: '黄河楼 元游 MetaTour 视+AR 空间采集', caption: '沿台阶靠近楼门，转向亭台与远处江城。片中展示其域创新采集的三维实景。', duration: 20.08 },
   { id: 'media06', name: 'AI Table 物体识别桌', type: '多媒体交互', caption: '药明生物展厅里，移动透明杯，屏幕中的走廊视角随之移动。', duration: 17.46, album: 'wuxi', project: 'wuxi' },
   { id: 'mix04', name: 'Suzano 沉浸式森林', type: '展会与展厅', caption: '三面屏同步呈现森林、林间小路与航拍画面，最后切到世界地图。', duration: 15.92, album: 'suzano' },
   { id: 'media01', name: 'GE 医疗数字展台', type: '多媒体交互', caption: '2025 年 CMEF，触屏选择角色，转角屏随即播放设备结构与服务演示。', duration: 14.83, project: 'ge' },
@@ -62,6 +68,19 @@ const videos = [
 ]
 
 const albums = [
+  {
+    id: 'teaching', name: '校企合作 · 大空间 XR 培训', type: '高校培训',
+    caption: '从 Unity 编程、AR 眼镜演示，到指导学员制作校园导览。',
+    images: [
+      '课堂讲解 Unity 脚本与交互逻辑',
+      '佩戴 AR 眼镜，演示手机与眼镜配合操作',
+      '在学员电脑上演示操作，解答开发问题',
+      '介绍 EasyAR Mega 空间定位和 AR 内容开发流程',
+      '在 Unity 编辑器中对照实景空间与虚拟内容',
+      '结合学校能源中心的 AR 导览案例，讲解路线指引',
+      '实训课堂，和学员一起查看现场采集的空间画面',
+    ],
+  },
   {
     id: 'cmef', name: '2024 年 CMEF 互动沙盘', type: '医疗展会',
     caption: '从台面组装、屏幕校准到展台上的多屏联动。',
@@ -123,8 +142,18 @@ const albums = [
     images: ['建筑模型与台面屏幕的安装位置', '商业建筑、道路和街区模型细节', '台面和触摸屏组装调试现场'],
   },
   {
-    id: 'teaching', name: '校企合作 · 大空间 XR 培训', type: '高校培训',
-    caption: '在课堂上演示 Unity 场景和 EasyAR Mega 的内容制作流程。',
-    images: ['现场演示 Unity 编辑器中的实景空间与虚拟内容', '介绍空间定位与 AR 内容开发流程'],
+    id: 'awards', name: '竞赛获奖 · 团队与个人', type: '获奖与展会', keywords: '荣誉 获奖证书 2024 全国人工智能应用场景创新挑战赛 2023 教师职业技能竞赛',
+    caption: '作为项目成员获得两项团队二等奖，个人参赛获「中华杯」二等奖。',
+    images: [
+      '2024 智能传媒专项赛 · 沉浸式媒体——5D动感沉浸式互动，项目成员，天使组二等奖',
+      '2024 智能视听专项赛 · 雀羽三维资产管理平台，项目成员，天使组二等奖',
+      '2023 年 11 月 29 日 · 第十一届「中华杯」教师职业技能竞赛，元宇宙——虚拟展厅搭建赛项现场',
+      '2023 年「中华杯」虚拟展厅搭建赛项 · 本人参赛，获二等奖',
+    ],
+  },
+  {
+    id: 'passes', name: '进博会与 CMEF · 工作证局部', type: '获奖与展会', keywords: 'CIIE 展会证件 参展证 中国国际进口博览会',
+    caption: '历届展会的工作记录，节选展会名称、日期和身份栏。',
+    images: ['中国国际进口博览会 · 展台人员证件局部', 'CMEF 相关展会 · 嘉宾、特邀嘉宾及参展商证件局部'],
   },
 ]

@@ -3,7 +3,7 @@
 .media-switch,
 .media-switch a,
 .sources a,
-#related button,
+#related :is(a, button),
 .project-films a {
   display: flex;
   align-items: center;
@@ -19,7 +19,7 @@
 }
 .archive-link a:hover,
 .sources a:hover,
-#related button:hover,
+#related :is(a, button):hover,
 #project-copy:hover,
 .media-switch a:hover,
 .project-films a:hover,
@@ -63,7 +63,6 @@
 }
 .sources,
 .project-films,
-.teaching-links,
 #related {
   display: flex;
   align-items: center;
@@ -83,8 +82,14 @@
   font-size: 13px;
   gap: 4px;
 }
-.teaching-links {
-  row-gap: 12px;
+.project-films {
+  gap: 8px;
+}
+.project-films a {
+  padding: 7px 12px;
+  background: #5aefda10;
+  border-radius: 8px;
+  font-size: 13px;
 }
 .film-search {
   display: flex;
@@ -231,7 +236,7 @@
   justify-content: center;
   padding: 0 15px 14px;
 }
-#related button {
+#related :is(a, button) {
   padding: 6px 12px;
   border-radius: 8px;
   background: #5aefda10;
@@ -312,6 +317,11 @@ dialog #notice:not(:empty) {
 @media (max-width: 560px) {
   #album-view {
     margin: 0 9px 14px;
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  #album-view .controls {
+    justify-content: center;
   }
   #album-view .picture {
     height: min(49svh, 80vw);
@@ -319,7 +329,7 @@ dialog #notice:not(:empty) {
   #related {
     gap: 7px;
   }
-  #related button {
+  #related :is(a, button) {
     font-size: 12px;
   }
   #film video {
@@ -401,7 +411,7 @@ dialog #notice:not(:empty) {
   #related:not(:empty) {
     padding: 0 8px 8px;
   }
-  #related button {
+  #related :is(a, button) {
     gap: 5px;
     padding: 5px 6px;
     font-size: 12px;

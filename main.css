@@ -118,7 +118,7 @@ nav,
 .category,
 .reel h3,
 .eyebrow,
-.teaching a {
+.album-link {
   display: flex;
   align-items: center;
 }
@@ -149,7 +149,6 @@ nav a {
 nav a:hover,
 nav a[aria-current],
 .contacts a:hover,
-.teaching a:hover,
 .credit a:hover {
   color: var(--accent);
 }
@@ -503,6 +502,9 @@ small {
   left: 14px;
   color: #d7dde9;
 }
+.count svg + svg {
+  margin-left: 6px;
+}
 .card-copy {
   display: block;
   padding: 20px 22px 23px;
@@ -551,7 +553,7 @@ small {
   gap: 20px;
 }
 .reel h3,
-.teaching h3 {
+.evidence h3 {
   font-size: 20px;
   font-weight: 550;
   gap: 12px;
@@ -614,7 +616,7 @@ h4 {
 }
 .jobs p,
 .about-grid p,
-.teaching p,
+.evidence p,
 .detail p {
   color: #b0bdce;
   line-height: 1.9;
@@ -643,20 +645,40 @@ h4 {
   margin: 4px 0 16px;
   font-size: 14px;
 }
-.teaching {
+.evidence {
+  display: grid;
+  grid-template-columns: minmax(210px, 28%) 1fr;
+  align-items: center;
+  gap: 4%;
   border-top: 1px solid var(--line);
   margin-top: 33px;
   padding-top: 36px;
 }
-.teaching p {
-  margin: 9px 0 14px;
+.evidence p {
+  margin-top: 9px;
   max-width: 60em;
 }
-.teaching a {
+.evidence strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+.evidence .count {
+  left: 12px;
+  right: auto;
+}
+.evidence [href="#album-teaching"] .count {
+  top: 12px;
+  bottom: auto;
+}
+.album-link {
   width: fit-content;
   color: var(--accent);
   font-size: 14px;
+  margin-top: 12px;
   gap: 8px;
+}
+.album-link:hover {
+  color: white;
 }
 footer {
   background: radial-gradient(ellipse at 10% 140%, #0c3540, transparent 75%), #0c131d;
@@ -797,7 +819,7 @@ figure {
   max-height: inherit;
   object-fit: contain;
   min-height: 0;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 figcaption {
   color: #a8b9cc;
@@ -1140,12 +1162,12 @@ figcaption:last-child {
   }
   h3,
   .story p:first-child,
-  .teaching h3 {
+  .evidence h3 {
     font-size: 18px;
   }
   .story p + p,
   .jobs p,
-  .teaching p,
+  .evidence p,
   .detail p {
     font-size: 14px;
   }
@@ -1158,7 +1180,9 @@ figcaption:last-child {
   .skills {
     margin-top: 24px;
   }
-  .teaching {
+  .evidence {
+    grid-template-columns: 1fr;
+    gap: 16px;
     margin-top: 26px;
     padding-top: 24px;
   }

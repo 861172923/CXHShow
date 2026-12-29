@@ -16,7 +16,7 @@
   let expanded = false
 
   $('#archive-total').textContent = `浏览 ${videos.length} 条短片`
-  $('#photo-total').textContent = `${albums.length} 组现场照片`
+  $('#photo-total').textContent = `${albums.length} 组图集`
   filmLink.querySelector('span').textContent = videos.length
   photoLink.querySelector('span').textContent = albums.length
 
@@ -49,7 +49,7 @@
     const terms = search.value.trim().toLowerCase().split(/\s+/)
     results = collection.filter((item) => {
       if (type && item.type !== type) return false
-      const text = [item.name, item.type, item.caption, item.keywords, ...(item.images || [])]
+      const text = [item.name, item.type, item.caption, item.source, item.keywords, ...(item.images || [])]
         .join('').toLowerCase().replaceAll(' ', '')
       return terms.every((word) => text.includes(word))
     })
@@ -69,7 +69,7 @@
     const range = pages.hidden ? '' : `第 ${start + 1}–${start + items.length} 条，`
     const tally = collection === videos
       ? `${total} 条短片`
-      : `${total} 组图集，${results.reduce((sum, album) => sum + album.images.length, 0)} 张现场照片`
+      : `${total} 组图集，${results.reduce((sum, album) => sum + album.images.length, 0)} 张图片`
     $('#film-results').textContent = total ? range + '共 ' + tally : '没有匹配的作品，试试其他关键词。'
     grid.replaceChildren()
     for (const item of items) {
@@ -79,7 +79,7 @@
       if (item.images) link.querySelector('.count use').setAttribute('href', '#layers')
       link.querySelector('.count span').textContent = item.images
         ? item.images.length + ' 张' : Math.round(item.duration) + ' 秒'
-      link.querySelector('.film-type').textContent = item.type + (item.album ? ' · 含现场照' : '')
+      link.querySelector('.film-type').textContent = [item.type, item.source, item.album && '含现场照'].filter(Boolean).join(' · ')
       link.querySelector('strong').textContent = item.name
       link.querySelector('.film-caption').textContent = item.caption
       grid.append(link)
@@ -115,7 +115,6 @@
   const nav = $('#film .film-nav')
   let playlist
   let current
-  let directLink
   let shown
 
   function stopVideo() {
@@ -134,7 +133,7 @@
   function display(item) {
     shown = item
     $('#film-title').textContent = item.name
-    history.replaceState(null, '', (item.images ? '#album-' : '#film-') + item.id)
+    history.replaceState(history.state, '', (item.images ? '#album-' : '#film-') + item.id)
     $('#film-copy').dataset.copy = location.href
     related.replaceChildren()
     error.hidden = true
@@ -147,10 +146,17 @@
       showGallery(figure, item.images, (index) => `assets/photos/${item.id}-${index + 1}.jpg`)
       videos.filter((clip) => clip.album === item.id).forEach(addRelated)
     } else {
-      $('#film-caption').textContent = item.caption
+      $('#film-caption').textContent = [item.source, item.caption].filter(Boolean).join(' · ')
       if (item.album) addRelated(albums.find((a) => a.id === item.album))
+      if (item.project && !dialog.open) {
+        const link = document.createElement('a')
+        link.href = '#project-' + item.project
+        link.setAttribute('aria-haspopup', 'dialog')
+        link.innerHTML = '查看项目详情' + icon('arrow')
+        related.append(link)
+      }
       playlist = results.includes(item) ? results : videos
-      if (dialog.open && item.project) playlist = videos.filter((clip) => clip.project === item.project)
+      if (dialog.open && currentProject.clips.includes(item)) playlist = currentProject.clips
       current = playlist.indexOf(item)
       nav.hidden = playlist.length === 1
       nav.querySelector('span').textContent = `${current + 1} / ${playlist.length}`
@@ -179,7 +185,7 @@
     }
     const item = videos.find((v) => '#film-' + v.id === hash) || albums.find((a) => '#album-' + a.id === hash)
     if (item) {
-      directLink = !event
+      if (!event) history.replaceState({ directLink: true }, '')
       display(item)
     } else if (player.open) {
       player.close()
@@ -196,7 +202,7 @@
   player.onclose = () => {
     stopVideo()
     if (!/^#(film|album)-/.test(location.hash)) return
-    if (!directLink) {
+    if (!history.state?.directLink) {
       history.back()
       return
     }

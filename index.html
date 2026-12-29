@@ -64,7 +64,7 @@
         </div>
         <div class="archive-link">
           <a href="#videos" id="archive-total">浏览短片</a>
-          <a href="#photos"><span id="photo-total">现场图集</span><svg class="down"><use href="#arrow"/></svg></a>
+          <a href="#photos"><span id="photo-total">浏览图集</span><svg class="down"><use href="#arrow"/></svg></a>
         </div>
       </div>
       <div class="wrap location">
@@ -93,7 +93,7 @@
         <h2>作品库 <small>PROJECT ARCHIVE</small></h2>
         <div class="media-switch" role="group" aria-label="作品形式">
           <a href="#videos"><svg><use href="#film-play"/></svg>短片 <span></span></a>
-          <a href="#photos"><svg><use href="#layers"/></svg>现场图集 <span></span></a>
+          <a href="#photos"><svg><use href="#layers"/></svg>图集 <span></span></a>
         </div>
         <label class="film-search">
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -116,7 +116,7 @@
       </div>
       <div class="reel">
         <div><h3><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg>往年项目完整实录</h3>
-          <p>本站展示无声短片。完整视频可在飞书凭密码观看，请<a href="#contact">联系我获取密码</a>。</p>
+          <p>本站短片均为无声节选。往年展陈和医疗项目的原片可在飞书观看，请<a href="#contact">联系我获取密码</a>。文旅 AR 项目的公开来源见项目详情。</p>
         </div>
         <a class="button" href="https://my.feishu.cn/wiki/RwXew1NTCiW0qAknpJScUmzVnje" target="_blank" rel="noopener noreferrer">在飞书观看 <svg><use href="#external"/></svg></a>
       </div>
@@ -134,6 +134,7 @@
           <time>2018.07 — 2025.06</time>
           <div><h3>上海美钦数字科技有限公司</h3><h4>高级软件工程师 / 主程</h4>
             <p>为 GE 医疗、施耐德电气、罗氏诊断等客户开发交互应用。和美术、硬件与现场团队从需求评估、方案设计一路做到展前调试和现场交付。</p>
+            <a class="album-link" href="#album-passes" aria-haspopup="dialog"><svg><use href="#layers"/></svg>进博会与 CMEF 工作证局部</a>
           </div>
         </article>
         <article>
@@ -162,12 +163,26 @@
           <h3>联网与硬件</h3><p>Photon · TCP/IP · RFID · Kinect · 雷达 · 投影融合</p>
         </div>
       </div>
-      <div class="teaching">
-        <h3>高校培训与技术分享</h3>
-        <p>为上海电力大学、广西智能制造职业技术学院、上海电子信息职业技术学院和上海交通大学设计学院开展培训，以教师培训为主，也指导学生完成大空间 XR 作品。负责备课、现场授课、产品教程与开发答疑。</p>
-        <div class="teaching-links">
-          <a href="#album-teaching" aria-haspopup="dialog"><svg><use href="#layers"/></svg>查看课堂现场</a>
-          <a href="https://www.easyar.cn/cases/10062/" target="_blank" rel="noopener noreferrer">上海电力大学课程记录 <svg><use href="#external"/></svg></a>
+      <div class="evidence">
+        <a class="card cover" href="#album-teaching" aria-haspopup="dialog">
+          <img src="assets/photos/teaching.jpg" alt="褚新浩在讲台上授课" loading="lazy">
+          <span class="count"><svg><use href="#layers"/></svg>课堂现场 · 7 张</span>
+        </a>
+        <div>
+          <h3>校企合作与高校培训</h3>
+          <p>在上海电力大学、广西智能制造职业技术学院、上海电子信息职业技术学院和上海交通大学设计学院开展培训。主要面向教师讲授 Unity 编程、空间定位和 AR 交互，也指导学生完成大空间 XR 作品。</p>
+          <a class="album-link" href="https://www.easyar.cn/cases/10062/" target="_blank" rel="noopener noreferrer">上海电力大学课程记录 <svg><use href="#external"/></svg></a>
+        </div>
+      </div>
+      <div class="evidence">
+        <a class="card cover" href="#album-awards" aria-haspopup="dialog">
+          <img src="assets/photos/awards.jpg" alt="两张团队获奖证书与中华杯赛项现场" loading="lazy">
+          <span class="count"><svg><use href="#layers"/></svg>获奖资料 · 4 张</span>
+        </a>
+        <div>
+          <h3>竞赛获奖</h3>
+          <p><strong>2024 年 · 全国人工智能应用场景创新挑战赛</strong><br>我以项目成员身份参加两个专项赛。「5D 动感沉浸式互动」获智能传媒专项赛天使组二等奖，「雀羽三维资产管理平台」获智能视听专项赛天使组二等奖。</p>
+          <p><strong>2023 年 · 第十一届「中华杯」教师职业技能竞赛</strong><br>参加「元宇宙——虚拟展厅搭建」赛项，获二等奖。</p>
         </div>
       </div>
     </section>
@@ -191,7 +206,7 @@
   </dialog>
   <dialog id="reel" aria-labelledby="reel-title">
     <div class="reel-bar"><h2 id="reel-title">交互作品集锦 · 45 秒</h2><button class="close" aria-label="关闭视频"><svg><use href="#close"/></svg></button></div>
-    <video controls playsinline preload="none" muted aria-label="Vision Pro 手势、互动沙盘、Web3D、人像合成、投影、MR 和工业 VR 等十段无声演示" poster="assets/films/xr03.jpg" src="assets/showreel.mp4"></video>
+    <video controls playsinline preload="none" muted aria-label="河南博物院手势互动、黄鹤楼开发演示、Vision Pro、互动沙盘、Web3D、人像合成、投影和工业 VR 等十段无声演示" poster="assets/films/henan-hands.jpg" src="assets/showreel.mp4"></video>
   </dialog>
   <template id="film-card">
     <a class="card film" aria-haspopup="dialog">
@@ -214,7 +229,7 @@
     </div>
     <video controls playsinline preload="none" muted aria-labelledby="film-title" aria-describedby="film-caption"></video>
     <figure id="album-view" hidden></figure>
-    <p id="film-error" role="alert" hidden>短片无法播放，请刷新后重试，或联系我获取飞书完整版。</p>
+    <p id="film-error" role="alert" hidden>短片无法播放，请刷新后重试，或联系我获取相关演示。</p>
     <p id="film-caption"></p>
     <div id="related"></div>
     <div class="film-nav">

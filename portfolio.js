@@ -6,6 +6,7 @@ const projects = [
     year: '2025 — 至今',
     caption: 'XR 内容制作 SDK 与多设备发布',
     tech: ['Unity SDK', 'HybridCLR', 'EasyAR Mega'],
+    examples: ['henan-hands', 'tower-guide'],
     intro: '同一条导览路线要在手机和不同品牌的眼镜上运行。内容改动一次，现场的设备也要跟着更新。',
     work: '我负责 Unity SDK 框架、编辑器工具和启动器版本流程。把导航、点位、手势与手柄输入、数字人和语音等能力封装到 SDK，业务脚本可以复用相同的接口。',
     outcome:
@@ -19,7 +20,7 @@ const projects = [
     year: '元游 MetaTour',
     caption: '把文物拆解、手势互动和历史场景放回展厅',
     tech: ['Unity', 'EasyAR Mega', 'MetaTour'],
-    intro: '在展柜前，观众可以把一盏铜灯拆开来看，也能伸手拨动虚拟琴弦。走到下一个展区，眼前的场景随之改变。',
+    intro: '在展柜前，观众摊开手掌托起温县盟书，再翻转手掌，模拟古人将盟书埋入地下。走到下一个展区，眼前的场景随之改变。',
     work: '我参与 Unity 端的文物 AR 展示、空间叙事和交互开发，配合团队核对展厅点位，在现场验证内容出现的位置和操作反馈。',
     outcome: '同一段参观路线串起了器物细节和历史场景。观众既能看清跽坐人铜灯的结构，也能看到先民生活的场景在展厅里展开。',
     images: [
@@ -30,9 +31,9 @@ const projects = [
       '手势交互提示与展柜中的金缕玉衣',
       '先民生活场景叠加在真实展厅里',
     ],
-    credit: '图片选自视加 AR 与 EasyAR 团队公开案例',
+    credit: '短片节选自视+AR 公开实录，图片来自视+AR 与 EasyAR 项目报道。',
     sources: [
-      ['展厅中的历史场景', 'https://mp.weixin.qq.com/s/RZMLjanPBsWkNjotdYdX8w'],
+      ['视+AR · 完整体验视频', 'https://mp.weixin.qq.com/s/RZMLjanPBsWkNjotdYdX8w'],
       ['文物与手势互动', 'https://mp.weixin.qq.com/s/TItEWbxCB5d51JOkUJu8dw'],
       ['温县盟书', 'https://mp.weixin.qq.com/s/IVoK-1bib-RqcaGGIxgGkQ'],
       ['展厅体验图集', 'https://www.easyar.cn/cases/10157/'],
@@ -56,9 +57,10 @@ const projects = [
       '三层壁画前，唐宋诗人的数字形象与诗句一同出现',
       '高层观景处，历史画卷与武汉城市实景同屏呈现',
     ],
-    credit: '图片选自视加 AR 黄鹤楼项目公开案例',
+    credit: '引路与楼体光影来自我的 Unity 开发录屏。三维实景漫游节选自其域创新的空间采集案例，导览图片来自视+AR 公开报道。',
     sources: [
-      ['EasyAR 导览实录', 'https://www.easyar.cn/cases/10089/'],
+      ['视+AR 视频号 · 微信观看', 'https://weixin.qq.com/sph/AToKs7em2q'],
+      ['EasyAR 导览图集', 'https://www.easyar.cn/cases/10089/'],
       ['其域行业应用 · 空间采集与导览', 'https://mp.weixin.qq.com/s/9jmmSXlgrzR7YHqG03BLHw'],
     ],
   },
@@ -154,6 +156,9 @@ const icon = (name) => `<svg aria-hidden="true"><use href="#${name}"/></svg>`
 const shot = (project, index) =>
   project.id === 'tour' ? 'assets/metatour.jpg' : `assets/shots/${project.id}-${index + 1}.jpg`
 const tags = (p) => p.tech.map((t) => `<span>${t}</span>`).join('')
+for (const p of projects) {
+  p.clips = videos.filter((v) => v.project === p.id || p.examples?.includes(v.id))
+}
 const cards = $('.cards')
 cards.innerHTML = projects
   .map(
@@ -162,7 +167,10 @@ cards.innerHTML = projects
     <span class="cover">
       <img src="${shot(p, 0)}" alt="" loading="lazy">
       ${p.id === 'tour' ? '<span class="illustration">概念封面</span>' : ''}
-      ${p.images.length > 1 ? `<span class="count">${icon('layers')}${p.images.length} 张图</span>` : ''}
+      <span class="count">
+        ${p.clips.length ? icon('film-play') + p.clips.length + ' 条短片' : ''}
+        ${p.images.length > 1 ? icon('layers') + p.images.length + ' 张图' : ''}
+      </span>
     </span>
     <span class="card-copy">
       <strong>${p.name}${icon('external')}</strong>
@@ -226,7 +234,9 @@ function showGallery(figure, captions, src) {
   show(0)
 }
 
+let currentProject
 function openProject(p) {
+  currentProject = p
   $('#project-copy').dataset.copy = location.href
   detail.innerHTML = `
     <p class="category">${[p.type, p.year].filter(Boolean).join(' · ')}</p>
@@ -237,7 +247,7 @@ function openProject(p) {
     <h3>我负责的工作</h3><p>${p.work}</p>
     <h3>交付效果</h3><p>${p.outcome}</p>
     ${p.id === 'tour' ? `<div class="pipeline"><span>Unity 内容制作</span>${icon('arrow')}<span>构建与发布</span>${icon('arrow')}<span>多终端加载</span></div>` : ''}`
-  const clips = videos.filter((video) => video.project === p.id)
+  const clips = p.clips
   if (clips.length) {
     const links = document.createElement('div')
     links.className = 'project-films'
@@ -246,7 +256,9 @@ function openProject(p) {
       link.href = '#film-' + clip.id
       link.setAttribute('aria-haspopup', 'dialog')
       link.innerHTML = icon('film-play')
-      link.append('播放短片 · ' + clip.name)
+      const title = p.type === 'AR 导览' ? clip.name.split(' · ')[1] : clip.name
+      link.setAttribute('aria-label', '播放短片 · ' + clip.name)
+      link.append(title + ' · ' + Math.round(clip.duration) + ' 秒')
       links.append(link)
     }
     const albumId = clips[0].album
