@@ -278,10 +278,10 @@ dialog #notice:not(:empty) {
   }
   #film.portrait video {
     grid-area: 1 / 1 / -1 / 2;
+    align-self: center;
     width: auto;
     max-width: 100%;
-    height: min(86svh, 1024px);
-    max-height: none;
+    max-height: 86svh;
   }
   #film.portrait .reel-bar {
     flex-wrap: wrap;
@@ -418,6 +418,13 @@ dialog #notice:not(:empty) {
   }
 }
 @media (max-width: 560px) and (orientation: portrait) {
+  #film.portrait {
+    max-height: 96svh;
+  }
+  #film.portrait #film-caption {
+    margin: 8px 14px;
+    font-size: 13px;
+  }
   #album-view[data-album='awards'] .picture,
   #album-view[data-album='passes'] .picture {
     height: min(128vw, 90svh - 196px);
