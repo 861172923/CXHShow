@@ -143,6 +143,7 @@
     if (item.images) {
       stopVideo()
       nav.hidden = true
+      figure.dataset.album = item.id
       showGallery(figure, item.images, (index) => `assets/photos/${item.id}-${index + 1}.jpg`)
       videos.filter((clip) => clip.album === item.id).forEach(addRelated)
     } else {
