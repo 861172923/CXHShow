@@ -132,6 +132,7 @@
 
   function display(item) {
     shown = item
+    player.classList.remove('portrait')
     $('#film-title').textContent = item.name
     history.replaceState(history.state, '', (item.images ? '#album-' : '#film-') + item.id)
     $('#film-copy').dataset.copy = location.href
@@ -199,6 +200,7 @@
   player.onclick = (event) => {
     if (event.target === player) player.close()
   }
+  video.onloadedmetadata = () => player.classList.toggle('portrait', video.videoHeight > video.videoWidth)
   video.onerror = () => (error.hidden = false)
   player.onclose = () => {
     stopVideo()
