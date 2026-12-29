@@ -79,7 +79,8 @@
       if (item.images) link.querySelector('.count use').setAttribute('href', '#layers')
       link.querySelector('.count span').textContent = item.images
         ? item.images.length + ' 张' : Math.round(item.duration) + ' 秒'
-      link.querySelector('.film-type').textContent = [item.type, item.source, item.album && '含现场照'].filter(Boolean).join(' · ')
+      const gallery = item.album === 'tour-tools' ? '含界面截图' : item.album && '含现场照'
+      link.querySelector('.film-type').textContent = [item.type, item.source, gallery].filter(Boolean).join(' · ')
       link.querySelector('strong').textContent = item.name
       link.querySelector('.film-caption').textContent = item.caption
       grid.append(link)
