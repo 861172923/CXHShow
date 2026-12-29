@@ -1,4 +1,9 @@
 .archive-link,
+.archive-link a,
+.media-switch,
+.media-switch a,
+.sources a,
+#related button,
 .project-films a {
   display: flex;
   align-items: center;
@@ -12,11 +17,74 @@
 .project-films {
   margin-top: 13px;
 }
-.archive-link:hover,
+.archive-link a:hover,
+.sources a:hover,
+#related button:hover,
+#project-copy:hover,
+.media-switch a:hover,
 .project-films a:hover,
 .film-status button:hover,
 #film-copy:hover {
   color: white;
+}
+.archive-link {
+  padding: 0;
+  gap: 12px;
+}
+.archive-link a + a::before {
+  content: '';
+  height: 13px;
+  border-left: 1px solid #ffffff45;
+  margin-right: 4px;
+}
+.media-switch {
+  margin-right: auto;
+  padding: 4px;
+  gap: 2px;
+  border-radius: 11px;
+  background: #0f1722;
+  border: 1px solid var(--line);
+}
+.media-switch a {
+  padding: 7px 13px;
+  border-radius: 7px;
+  color: #adbbce;
+  white-space: nowrap;
+}
+.media-switch a[aria-current="true"] {
+  background: #193334;
+  color: var(--accent);
+}
+.media-switch span {
+  font: 13px var(--mono);
+}
+#photos {
+  scroll-margin-top: 25px;
+}
+.sources,
+.project-films,
+.teaching-links,
+#related {
+  display: flex;
+  align-items: center;
+  gap: 2px 22px;
+  flex-wrap: wrap;
+}
+.sources {
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+  padding-top: 16px;
+}
+.sources p {
+  flex-basis: 100%;
+  font-size: 13px;
+}
+.sources a {
+  font-size: 13px;
+  gap: 4px;
+}
+.teaching-links {
+  row-gap: 12px;
 }
 .film-search {
   display: flex;
@@ -74,6 +142,11 @@
   align-items: center;
   padding: 5px;
 }
+#film-title {
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
 #film-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -99,6 +172,7 @@
   font-weight: 600;
   line-height: 1.5;
   text-wrap: balance;
+  word-break: keep-all;
 }
 .film-caption,
 #film-caption,
@@ -138,7 +212,33 @@
 #film video {
   object-fit: contain;
   background: black;
-  max-height: min(62svh, 90svh - 186px);
+  max-height: min(62svh, 90svh - 235px);
+}
+#film video[hidden],
+#film #album-view[hidden] {
+  display: none;
+}
+#album-view {
+  margin: 0 18px 16px;
+}
+#album-view .picture {
+  height: min(62svh, 615px);
+}
+#album-view figcaption:last-child {
+  text-align: center;
+}
+#related:not(:empty) {
+  justify-content: center;
+  padding: 0 15px 14px;
+}
+#related button {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #5aefda10;
+  font-size: 13px;
+}
+#related:empty {
+  display: none;
 }
 #film-caption,
 #film-error {
@@ -151,7 +251,7 @@
 #film .film-nav {
   padding: 0 12px 18px;
 }
-#film #notice:not(:empty) {
+dialog #notice:not(:empty) {
   bottom: 18svh;
   pointer-events: none;
 }
@@ -164,15 +264,37 @@
     gap: 16px;
   }
 }
-@media (max-width: 850px) {
+@media (max-width: 980px) {
   .film-search {
     width: 100%;
   }
+}
+@media (max-width: 850px) {
   #film-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 720px) {
+  #filter {
+    justify-content: flex-start;
+    gap: 5px;
+  }
+  #filter button {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  #photos {
+    gap: 13px;
+    margin-bottom: 18px;
+  }
+  .media-switch {
+    width: 100%;
+  }
+  .media-switch a {
+    flex: 1;
+    justify-content: center;
+    font-size: 13px;
+  }
   #film-types button {
     padding: 6px 9px;
     font-size: 12px;
@@ -188,6 +310,21 @@
   }
 }
 @media (max-width: 560px) {
+  #album-view {
+    margin: 0 9px 14px;
+  }
+  #album-view .picture {
+    height: min(49svh, 80vw);
+  }
+  #related {
+    gap: 7px;
+  }
+  #related button {
+    font-size: 12px;
+  }
+  #film video {
+    max-height: min(56svh, 90svh - 250px);
+  }
   #film .reel-bar {
     gap: 5px;
     padding: 9px 10px 9px 14px;
@@ -237,15 +374,42 @@
   #film[open] {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 216px;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto 1fr auto auto;
     align-items: center;
     width: 96vw;
     max-width: 96vw;
   }
+  #album-view:not([hidden]) {
+    display: contents;
+  }
+  #album-view .picture,
   #film video {
     grid-area: 1 / 1 / -1 / 2;
     height: 88svh;
     max-height: none;
+  }
+  #album-view figcaption {
+    grid-column: 2;
+    text-align: center;
+    padding: 0 12px 6px;
+    font-size: 12px;
+  }
+  #album-view .controls {
+    justify-content: center;
+    padding-bottom: 12px;
+  }
+  #related:not(:empty) {
+    padding: 0 8px 8px;
+  }
+  #related button {
+    gap: 5px;
+    padding: 5px 6px;
+    font-size: 12px;
+    text-wrap: balance;
+  }
+  #film-caption {
+    font-size: 12px;
+    margin: 0 12px 6px;
   }
   #film .reel-bar {
     padding: 12px;

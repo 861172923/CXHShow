@@ -3,7 +3,7 @@ const projects = [
     id: 'tour',
     type: 'XR 平台',
     name: '元游 MetaTour',
-    cover: 'metatour',
+    year: '2025 — 至今',
     caption: 'XR 内容制作 SDK 与多设备发布',
     tech: ['Unity SDK', 'HybridCLR', 'EasyAR Mega'],
     intro: '同一条导览路线要在手机和不同品牌的眼镜上运行。内容改动一次，现场的设备也要跟着更新。',
@@ -13,23 +13,85 @@ const projects = [
     images: ['元游空间路线示意 · 原创概念图'],
   },
   {
+    id: 'henan',
+    type: 'AR 导览',
+    name: '河南博物院 AR 体验',
+    year: '元游 MetaTour',
+    caption: '把文物拆解、手势互动和历史场景放回展厅',
+    tech: ['Unity', 'EasyAR Mega', 'MetaTour'],
+    intro: '在展柜前，观众可以把一盏铜灯拆开来看，也能伸手拨动虚拟琴弦。走到下一个展区，眼前的场景随之改变。',
+    work: '我参与 Unity 端的文物 AR 展示、空间叙事和交互开发，配合团队核对展厅点位，在现场验证内容出现的位置和操作反馈。',
+    outcome: '同一段参观路线串起了器物细节和历史场景。观众既能看清跽坐人铜灯的结构，也能看到先民生活的场景在展厅里展开。',
+    images: [
+      '展厅中的治水场景，光影沿着真实地面展开',
+      '展柜上方放大显示温县盟书',
+      '跽坐人铜灯分解为灯盘、Y 形灯架和灯座',
+      '手指掠过虚拟琴弦，花枝与光点随之出现',
+      '手势交互提示与展柜中的金缕玉衣',
+      '先民生活场景叠加在真实展厅里',
+    ],
+    credit: '图片选自视加 AR 与 EasyAR 团队公开案例',
+    sources: [
+      ['展厅中的历史场景', 'https://mp.weixin.qq.com/s/RZMLjanPBsWkNjotdYdX8w'],
+      ['文物与手势互动', 'https://mp.weixin.qq.com/s/TItEWbxCB5d51JOkUJu8dw'],
+      ['温县盟书', 'https://mp.weixin.qq.com/s/IVoK-1bib-RqcaGGIxgGkQ'],
+      ['展厅体验图集', 'https://www.easyar.cn/cases/10157/'],
+      ['展柜互动图集', 'https://www.easyar.cn/cases/10164/'],
+    ],
+  },
+  {
+    id: 'tower',
+    type: 'AR 导览',
+    name: '黄鹤楼 AR 智能导览',
+    year: '元游 MetaTour',
+    caption: '骑鹤仙人引路，沿登楼路线触发历史场景',
+    tech: ['MetaTour', 'EasyAR Mega', 'XREAL'],
+    intro: '游客戴上 AR 眼镜，跟随金色路线登楼。到了壁画前，画中人物出现。登高远眺时，历史画卷和今天的武汉出现在同一视野里。',
+    work: '我参与 Unity 端的路线指引、点位触发、数字向导和历史内容展示开发。现场配合 EasyAR Mega 定位，在 XREAL Air 2 Ultra 上联调元游的导览流程。',
+    outcome: '导览根据游客的位置和朝向展示对应内容。骑鹤仙人、壁画解读、诗词人物和古今对照沿楼层衔接起来。',
+    images: [
+      '游客在壁画前通过 AR 眼镜观看骑鹤仙人',
+      '数字向导和金色路线共同指引行进方向',
+      '一层大厅里，仙鹤和云雾从壁画向外延伸',
+      '三层壁画前，唐宋诗人的数字形象与诗句一同出现',
+      '高层观景处，历史画卷与武汉城市实景同屏呈现',
+    ],
+    credit: '图片选自视加 AR 黄鹤楼项目公开案例',
+    sources: [
+      ['EasyAR 导览实录', 'https://www.easyar.cn/cases/10089/'],
+      ['其域行业应用 · 空间采集与导览', 'https://mp.weixin.qq.com/s/9jmmSXlgrzR7YHqG03BLHw'],
+    ],
+  },
+  {
     id: 'xr',
     type: '空间计算',
     name: 'Vision Pro 智慧医疗',
-    cover: 'headset',
+    year: '2024 进博会',
     caption: 'GE 医疗的混合现实沙盘与手势交互',
     tech: ['Apple Vision Pro', 'Unity', 'MR'],
     intro: '在一张桌子上讲清医疗空间的布局，再让观众用手势选择想了解的服务环节。',
     work: '我负责三维医疗场景、空间沙盘、眼动与手势交互的开发，以及设备和方案展示的现场调试。',
     outcome:
       '使用者可以在真实环境里观察科室布局和设备位置，选中悬浮节点查看对应方案。项目覆盖 18 类医疗场景。',
-    images: ['捏合手势选择沙盘上方的服务节点', '将医疗空间模型放到真实环境中查看'],
+    images: ['捏合手势选择沙盘上方的服务节点', '从楼体进入科室，查看设备布局', '在空间沙盘中查看急救流程'],
+  },
+  {
+    id: 'wuxi',
+    type: '多媒体交互',
+    name: '药明生物医药展厅',
+    year: '2020 · 上海',
+    caption: 'Kinect 人像合成与 AI Table 物体识别桌',
+    tech: ['Unity', 'Kinect', '人脸识别'],
+    intro: '站到影像墙前，访客可以把自己放进不同的背景。来到互动桌旁，移动一个透明杯就能改变大屏里的视角。',
+    work: '我负责程序框架、开发和测试。影像墙接入人脸识别 SDK 和 Kinect，完成人像拍摄、抠图、合成和局域网内的照片保存。互动桌通过识别物体上的标记，把移动和旋转转换成画面操作。',
+    outcome: '人像合成后可以切换工厂与城市背景。互动桌则让观众用实体道具选择内容、控制视角。',
+    images: ['访客人像与选中的城市背景合成', '识别区域随人脸移动', '提取人像并从原有环境中分离', '移动透明杯，改变前方屏幕中的视角'],
   },
   {
     id: 'wall',
     type: '多媒体交互',
     name: '上海城市规划展示馆',
-    cover: 'gallery',
+    year: '2021 — 2022',
     caption: '雷达、读卡器与墙面投影联动',
     tech: ['Unity', 'RFID', 'TCP/IP'],
     intro: '把展墙上印好的城市线稿变成可操作的界面。观众的手、实体道具和墙面动画需要在同一位置对上。',
@@ -44,6 +106,7 @@ const projects = [
   },
   {
     id: 'ge',
+    year: '2025 CMEF',
     type: '多媒体交互',
     name: 'GE 医疗数字展台',
     caption: '透明交互屏、裸眼 3D 与 AI 讲解',
@@ -82,31 +145,31 @@ const projects = [
     intro: '头显里的设备操作需要让旁边的讲解员也看得见，才能指着同一个部件解释操作步骤。',
     work: '我负责 VR 设备展示与交互开发，通过局域网同步头显和电脑端的操作状态，配合现场设备联调。',
     outcome: '讲解员可以从电脑端跟随头显中的操作，结合柜体热点、部件状态和流程提示讲解工业设备。',
-    images: ['电脑端和 VR 投屏同步演示同一步操作', '柜体部件及交互提示', '从数据采集到维护决策的流程演示'],
+    images: ['打开柜门，检查变频器内部结构', '电脑端和 VR 投屏同步演示同一步操作', '柜体部件及交互提示', '从数据采集到维护决策的流程演示'],
   },
 ]
 
 const $ = (selector) => document.querySelector(selector)
 const icon = (name) => `<svg aria-hidden="true"><use href="#${name}"/></svg>`
 const shot = (project, index) =>
-  project.id === 'tour' ? 'assets/metatour.webp' : `assets/shots/${project.id}-${index + 1}.webp`
+  project.id === 'tour' ? 'assets/metatour.jpg' : `assets/shots/${project.id}-${index + 1}.jpg`
 const tags = (p) => p.tech.map((t) => `<span>${t}</span>`).join('')
 const cards = $('.cards')
 cards.innerHTML = projects
   .map(
     (p) => `
-  <button class="card" aria-haspopup="dialog" aria-label="查看${p.name}">
+  <a class="card" href="#project-${p.id}" aria-haspopup="dialog" aria-label="查看${p.name}">
     <span class="cover">
-      <img src="${p.cover ? 'assets/' + p.cover + '.webp' : shot(p, 0)}" alt="" loading="lazy">
-      ${p.cover ? '<span class="illustration">概念封面</span>' : ''}
-      ${p.images.length > 1 ? `<span class="count">${icon('layers')}${p.images.length} 张截图</span>` : ''}
+      <img src="${shot(p, 0)}" alt="" loading="lazy">
+      ${p.id === 'tour' ? '<span class="illustration">概念封面</span>' : ''}
+      ${p.images.length > 1 ? `<span class="count">${icon('layers')}${p.images.length} 张图</span>` : ''}
     </span>
     <span class="card-copy">
       <strong>${p.name}${icon('external')}</strong>
       <span class="subtitle">${p.caption}</span>
       <span class="tags">${tags(p)}</span>
     </span>
-  </button>`,
+  </a>`,
   )
   .join('')
 
@@ -123,13 +186,9 @@ filters.forEach(
 
 const dialog = $('#project')
 const detail = $('.detail')
-function openProject(p) {
-  const count = p.images.length
-  detail.innerHTML = `
-    <p class="category">${p.type}</p>
-    <h2 id="project-title">${p.name}</h2>
-    <p class="lead">${p.intro}</p>
-    <figure>
+function showGallery(figure, captions, src) {
+  const count = captions.length
+  figure.innerHTML = `
       <div class="picture"><img alt=""></div>
       <figcaption aria-live="polite"></figcaption>
       ${
@@ -140,8 +199,40 @@ function openProject(p) {
         <button aria-label="下一张" class="next">${icon('arrow')}</button>
       </div>`
           : ''
-      }
-    </figure>
+      }`
+  let current = 0
+  const image = figure.querySelector('.picture img')
+  function show(index) {
+    current = (index + count) % count
+    image.src = src(current)
+    image.alt = captions[current]
+    figure.querySelector('figcaption').textContent = captions[current]
+    if (count > 1) figure.querySelector('.controls span').textContent = `${current + 1} / ${count}`
+  }
+  if (count > 1) {
+    figure.querySelector('.prev').onclick = () => show(current - 1)
+    figure.querySelector('.next').onclick = () => show(current + 1)
+    let start
+    image.ontouchstart = (e) => (start = e.touches[0].clientX)
+    image.ontouchend = (e) => {
+      const dx = e.changedTouches[0].clientX - start
+      if (Math.abs(dx) > 46) show(current - Math.sign(dx))
+    }
+  }
+  figure.closest('dialog').onkeydown = (e) => {
+    if (e.key === 'ArrowLeft') show(current - 1)
+    if (e.key === 'ArrowRight') show(current + 1)
+  }
+  show(0)
+}
+
+function openProject(p) {
+  $('#project-copy').dataset.copy = location.href
+  detail.innerHTML = `
+    <p class="category">${[p.type, p.year].filter(Boolean).join(' · ')}</p>
+    <h2 id="project-title">${p.name}</h2>
+    <p class="lead">${p.intro}</p>
+    <figure></figure>
     <div class="tags">${tags(p)}</div>
     <h3>我负责的工作</h3><p>${p.work}</p>
     <h3>交付效果</h3><p>${p.outcome}</p>
@@ -158,36 +249,50 @@ function openProject(p) {
       link.append('播放短片 · ' + clip.name)
       links.append(link)
     }
+    const albumId = clips[0].album
+    if (albumId) {
+      const link = document.createElement('a')
+      link.href = '#album-' + albumId
+      link.setAttribute('aria-haspopup', 'dialog')
+      link.innerHTML = icon('layers') + '查看现场照片'
+      links.append(link)
+    }
     $('.lead').after(links)
   }
-  let current = 0
-  const image = $('.picture img')
-  function show(index) {
-    current = (index + count) % count
-    image.src = shot(p, current)
-    image.alt = p.images[current]
-    $('figcaption').textContent = p.images[current]
-    if (count > 1) $('.controls span').textContent = `${current + 1} / ${count}`
+  showGallery(detail.querySelector('figure'), p.images, (index) => shot(p, index))
+  if (p.sources) {
+    const sources = document.createElement('div')
+    sources.className = 'sources'
+    sources.innerHTML = `<p>${p.credit}</p>` + p.sources.map(([title, url]) =>
+      `<a href="${url}" target="_blank" rel="noopener noreferrer">${title}${icon('external')}</a>`
+    ).join('')
+    detail.append(sources)
   }
-  if (count > 1) {
-    $('.prev').onclick = () => show(current - 1)
-    $('.next').onclick = () => show(current + 1)
-    let start
-    image.ontouchstart = (e) => (start = e.touches[0].clientX)
-    image.ontouchend = (e) => {
-      const dx = e.changedTouches[0].clientX - start
-      if (Math.abs(dx) > 46) show(current - Math.sign(dx))
-    }
-  }
-  dialog.onkeydown = (e) => {
-    if (e.key === 'ArrowLeft') show(current - 1)
-    if (e.key === 'ArrowRight') show(current + 1)
-  }
-  show(0)
   dialog.showModal()
   dialog.scrollTop = 0
 }
-Array.from(cards.children).forEach((card, i) => (card.onclick = () => openProject(projects[i])))
+let directProject
+function projectFromHash(event) {
+  const project = projects.find((p) => location.hash === '#project-' + p.id)
+  if (project && !dialog.open) {
+    directProject = !event
+    openProject(project)
+  }
+  if (dialog.open && !project && !/^#(film|album)-/.test(location.hash)) dialog.close()
+}
+addEventListener('hashchange', projectFromHash)
+projectFromHash()
+dialog.onclose = () => {
+  if (!location.hash.startsWith('#project-')) return
+  if (!directProject) {
+    history.back()
+    return
+  }
+  const link = cards.querySelector(`[href="${location.hash}"]`)
+  history.replaceState(null, '', '#work')
+  link.focus({ preventScroll: true })
+  link.scrollIntoView({ block: 'center', behavior: 'instant' })
+}
 $('#project .close').onclick = () => dialog.close()
 dialog.onclick = (e) => {
   if (e.target !== dialog) return
@@ -231,7 +336,7 @@ document.querySelectorAll('[data-copy]').forEach(
         await navigator.clipboard.writeText(button.dataset.copy)
         notice.textContent = button.getAttribute('aria-label').slice(2) + '已复制'
       } catch {
-        notice.textContent = button.id === 'film-copy' ? '请从地址栏复制短片链接' : '请长按或选中联系方式手动复制'
+        notice.textContent = button.closest('dialog') ? '请从地址栏复制作品链接' : '请长按或选中联系方式手动复制'
       }
       clearTimeout(noticeTimer)
       noticeTimer = setTimeout(() => (notice.textContent = ''), 2400)

@@ -8,33 +8,50 @@
   const grid = $('#film-grid')
   const pages = $('#film-pages')
   const card = $('#film-card').content.firstElementChild
-  let results = videos
+  const filmLink = $('.media-switch a[href="#videos"]')
+  const photoLink = $('.media-switch a[href="#photos"]')
+  let collection
+  let results
   let page = 0
   let expanded = false
 
-  $('#archive-total').textContent = `浏览全部 ${videos.length} 条短片`
-  const totals = new Map([['', videos.length]])
-  for (const { type } of videos) totals.set(type, (totals.get(type) || 0) + 1)
-  for (const [type, count] of totals) {
-    const button = document.createElement('button')
-    button.value = type
-    button.textContent = `${type || '全部'} ${count}`
-    button.setAttribute('aria-pressed', !type)
-    button.onclick = () => {
-      types.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', false)
-      button.setAttribute('aria-pressed', true)
-      filter()
+  $('#archive-total').textContent = `浏览 ${videos.length} 条短片`
+  $('#photo-total').textContent = `${albums.length} 组现场照片`
+  filmLink.querySelector('span').textContent = videos.length
+  photoLink.querySelector('span').textContent = albums.length
+
+  function switchCollection(items) {
+    if (items === collection) return
+    collection = items
+    expanded = false
+    filmLink.setAttribute('aria-current', items === videos)
+    photoLink.setAttribute('aria-current', items === albums)
+    const totals = new Map([['', items.length]])
+    for (const { type } of items) totals.set(type, (totals.get(type) || 0) + 1)
+    types.replaceChildren()
+    for (const [type, count] of totals) {
+      const button = document.createElement('button')
+      button.value = type
+      button.textContent = `${type || '全部'} ${count}`
+      button.setAttribute('aria-pressed', !type)
+      button.onclick = () => {
+        types.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', false)
+        button.setAttribute('aria-pressed', true)
+        filter()
+      }
+      types.append(button)
     }
-    types.append(button)
+    filter()
   }
 
   function filter() {
     const type = types.querySelector('[aria-pressed="true"]').value
     const terms = search.value.trim().toLowerCase().split(/\s+/)
-    results = videos.filter((v) => {
-      if (type && v.type !== type) return false
-      const description = (v.name + v.type + v.caption).toLowerCase().replaceAll(' ', '')
-      return terms.every((word) => description.includes(word))
+    results = collection.filter((item) => {
+      if (type && item.type !== type) return false
+      const text = [item.name, item.type, item.caption, item.keywords, ...(item.images || [])]
+        .join('').toLowerCase().replaceAll(' ', '')
+      return terms.every((word) => text.includes(word))
     })
     reset.hidden = !terms[0] && !type
     renderPage(0)
@@ -50,16 +67,21 @@
     expand.setAttribute('aria-expanded', expanded)
     pages.hidden = expanded || total <= perPage
     const range = pages.hidden ? '' : `第 ${start + 1}–${start + items.length} 条，`
-    $('#film-results').textContent = total ? range + `共 ${total} 条短片` : '没有匹配的短片，试试其他关键词。'
+    const tally = collection === videos
+      ? `${total} 条短片`
+      : `${total} 组图集，${results.reduce((sum, album) => sum + album.images.length, 0)} 张现场照片`
+    $('#film-results').textContent = total ? range + '共 ' + tally : '没有匹配的作品，试试其他关键词。'
     grid.replaceChildren()
-    for (const v of items) {
+    for (const item of items) {
       const link = card.cloneNode(true)
-      link.href = '#film-' + v.id
-      link.querySelector('img').src = `assets/films/${v.id}.webp`
-      link.querySelector('.count span').textContent = Math.round(v.duration) + ' 秒'
-      link.querySelector('.film-type').textContent = v.type
-      link.querySelector('strong').textContent = v.name
-      link.querySelector('.film-caption').textContent = v.caption
+      link.href = (item.images ? '#album-' : '#film-') + item.id
+      link.querySelector('img').src = `assets/${item.images ? 'photos' : 'films'}/${item.id}.jpg`
+      if (item.images) link.querySelector('.count use').setAttribute('href', '#layers')
+      link.querySelector('.count span').textContent = item.images
+        ? item.images.length + ' 张' : Math.round(item.duration) + ' 秒'
+      link.querySelector('.film-type').textContent = item.type + (item.album ? ' · 含现场照' : '')
+      link.querySelector('strong').textContent = item.name
+      link.querySelector('.film-caption').textContent = item.caption
       grid.append(link)
     }
     pages.querySelector('span').textContent = `${page + 1} / ${Math.ceil(total / perPage)}`
@@ -84,72 +106,107 @@
   }
   $('#page-prev').onclick = () => changePage(page - 1)
   $('#page-next').onclick = () => changePage(page + 1)
-  renderPage(0)
 
   const player = $('#film')
   const video = $('#film video')
+  const figure = $('#album-view')
+  const related = $('#related')
   const error = $('#film-error')
+  const nav = $('#film .film-nav')
   let playlist
   let current
   let directLink
+  let shown
 
-  function play(index) {
-    current = index
-    const clip = playlist[index]
-    $('#film-title').textContent = clip.name
-    $('#film-caption').textContent = clip.caption
-    $('#film .film-nav span').textContent = `${index + 1} / ${playlist.length}`
-    $('#film-prev').disabled = !index
-    $('#film-next').disabled = index + 1 === playlist.length
-    history.replaceState(null, '', '#film-' + clip.id)
+  function stopVideo() {
+    video.removeAttribute('src')
+    video.load()
+  }
+
+  function addRelated(item) {
+    const button = document.createElement('button')
+    button.innerHTML = item.images ? icon('layers') : icon('film-play')
+    button.append(item.images ? `现场照片 · ${item.images.length} 张` : '播放短片 · ' + item.name)
+    button.onclick = () => display(item)
+    related.append(button)
+  }
+
+  function display(item) {
+    shown = item
+    $('#film-title').textContent = item.name
+    history.replaceState(null, '', (item.images ? '#album-' : '#film-') + item.id)
     $('#film-copy').dataset.copy = location.href
+    related.replaceChildren()
     error.hidden = true
-    video.poster = `assets/films/${clip.id}.webp`
-    video.src = `assets/films/${clip.id}.mp4`
+    video.hidden = !!item.images
+    figure.hidden = !item.images
+    $('#film-caption').hidden = !!item.images
+    if (item.images) {
+      stopVideo()
+      nav.hidden = true
+      showGallery(figure, item.images, (index) => `assets/photos/${item.id}-${index + 1}.jpg`)
+      videos.filter((clip) => clip.album === item.id).forEach(addRelated)
+    } else {
+      $('#film-caption').textContent = item.caption
+      if (item.album) addRelated(albums.find((a) => a.id === item.album))
+      playlist = results.includes(item) ? results : videos
+      if (dialog.open && item.project) playlist = videos.filter((clip) => clip.project === item.project)
+      current = playlist.indexOf(item)
+      nav.hidden = playlist.length === 1
+      nav.querySelector('span').textContent = `${current + 1} / ${playlist.length}`
+      $('#film-prev').disabled = current === 0
+      $('#film-next').disabled = current + 1 === playlist.length
+      player.onkeydown = (event) => {
+        if (event.target === video) return
+        if (event.key === 'ArrowLeft') $('#film-prev').click()
+        if (event.key === 'ArrowRight') $('#film-next').click()
+      }
+      video.poster = `assets/films/${item.id}.jpg`
+      video.src = `assets/films/${item.id}.mp4`
+      video.play().catch((e) => {
+        if (!['NotAllowedError', 'AbortError'].includes(e.name)) error.hidden = false
+      })
+    }
     if (!player.open) player.showModal()
-    video.play().catch((e) => {
-      if (!['NotAllowedError', 'AbortError'].includes(e.name)) error.hidden = false
-    })
+    else if (!player.contains(document.activeElement)) $('#film-copy').focus()
+    player.scrollTop = 0
   }
 
   function openFromHash(event) {
-    const clip = videos.find((v) => '#film-' + v.id === location.hash)
-    if (!clip) {
-      if (player.open) player.close()
-      return
+    const hash = location.hash === '#film-xr14b' ? '#film-xr14' : location.hash
+    if (!collection || hash === '#photos' || hash === '#videos') {
+      switchCollection(hash === '#photos' || hash.startsWith('#album-') ? albums : videos)
     }
-    directLink = !event
-    playlist = results.includes(clip) ? results : videos
-    if (dialog.open && clip.project) playlist = videos.filter((v) => v.project === clip.project)
-    $('#film .film-nav').hidden = playlist.length === 1
-    play(playlist.indexOf(clip))
+    const item = videos.find((v) => '#film-' + v.id === hash) || albums.find((a) => '#album-' + a.id === hash)
+    if (item) {
+      directLink = !event
+      display(item)
+    } else if (player.open) {
+      player.close()
+    }
   }
 
-  $('#film-prev').onclick = () => play(current - 1)
-  $('#film-next').onclick = () => play(current + 1)
+  $('#film-prev').onclick = () => display(playlist[current - 1])
+  $('#film-next').onclick = () => display(playlist[current + 1])
   $('#film .close').onclick = () => player.close()
   player.onclick = (event) => {
     if (event.target === player) player.close()
   }
-  player.onkeydown = (event) => {
-    if (event.target === video) return
-    if (event.key === 'ArrowLeft') $('#film-prev').click()
-    if (event.key === 'ArrowRight') $('#film-next').click()
-  }
   video.onerror = () => (error.hidden = false)
   player.onclose = () => {
-    video.removeAttribute('src')
-    video.load()
-    if (!location.hash.startsWith('#film-')) return
-    if (directLink) {
-      history.replaceState(null, '', '#videos')
-      renderPage(Math.floor(current / perPage))
-      const link = grid.children[current % perPage]
-      link.focus({ preventScroll: true })
-      link.scrollIntoView({ block: 'center', behavior: 'instant' })
-    } else {
+    stopVideo()
+    if (!/^#(film|album)-/.test(location.hash)) return
+    if (!directLink) {
       history.back()
+      return
     }
+    history.replaceState(null, '', shown.images ? '#photos' : '#videos')
+    switchCollection(shown.images ? albums : videos)
+    const index = collection.indexOf(shown)
+    renderPage(Math.floor(index / perPage))
+    const link = grid.children[index % perPage]
+    link.focus({ preventScroll: true })
+    link.scrollIntoView({ block: 'center', behavior: 'instant' })
   }
   addEventListener('hashchange', openFromHash)
   openFromHash()

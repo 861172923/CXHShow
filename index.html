@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070c13">
   <title>褚新浩 · Unity / XR 高级开发工程师</title>
-  <meta name="description" content="褚新浩的 Unity 与 XR 开发作品集。通过项目实录了解 Vision Pro 手势交互、工业 VR、Web3D、雷达投影和展馆多屏联动，查看项目职责与个人简历。">
+  <meta name="description" content="褚新浩的 Unity 与 XR 开发作品集。查看元游 MetaTour、河南博物院和黄鹤楼 AR 导览项目，浏览 MR、工业 VR、Web3D、互动沙盘与雷达投影的短片和现场照片。">
   <meta property="og:title" content="褚新浩 · Unity / XR 作品集">
   <meta property="og:description" content="从 XR 内容制作工具，到真实展馆里的互动装置。">
   <meta property="og:image" content="https://861172923.github.io/CXHShow/assets/share.jpg">
@@ -33,7 +33,7 @@
       <nav id="nav" aria-label="主导航">
         <a href="#home" aria-current="location">首页</a>
         <a href="#work">精选项目</a>
-        <a href="#videos">视频作品库</a>
+        <a href="#videos">作品库</a>
         <a href="#experience">工作经历</a>
         <a href="#about">关于我</a>
       </nav>
@@ -59,10 +59,13 @@
         <h2>Unity <span>/</span> XR 高级开发工程师</h2>
         <p class="summary">9 年实时三维开发经验，专注 XR 平台研发、<br>三维可视化与软硬件交互。</p>
         <div class="actions">
-          <button id="watch" class="button primary" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M5 3 21 12 5 21Z"/></svg>播放 27 秒集锦</button>
+          <button id="watch" class="button primary" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M5 3 21 12 5 21Z"/></svg>播放 45 秒集锦</button>
           <a href="assets/Chu-Xinhao-Resume.pdf" class="button" download="褚新浩-Unity-XR-简历.pdf"><svg><use href="#download"/></svg>下载简历</a>
         </div>
-        <a class="archive-link" href="#videos"><span id="archive-total">浏览视频作品库</span><svg class="down"><use href="#arrow"/></svg></a>
+        <div class="archive-link">
+          <a href="#videos" id="archive-total">浏览短片</a>
+          <a href="#photos"><span id="photo-total">现场图集</span><svg class="down"><use href="#arrow"/></svg></a>
+        </div>
       </div>
       <div class="wrap location">
         <svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
@@ -76,6 +79,7 @@
         <div id="filter" role="group" aria-label="按项目类型筛选">
           <button aria-pressed="true">全部精选</button>
           <button aria-pressed="false">XR 平台</button>
+          <button aria-pressed="false">AR 导览</button>
           <button aria-pressed="false">空间计算</button>
           <button aria-pressed="false">多媒体交互</button>
           <button aria-pressed="false">Web3D</button>
@@ -85,14 +89,18 @@
     </section>
 
     <section class="wrap section" id="videos">
-      <div class="section-head">
-        <h2>视频作品库 <small>VIDEO ARCHIVE</small></h2>
+      <div class="section-head" id="photos">
+        <h2>作品库 <small>PROJECT ARCHIVE</small></h2>
+        <div class="media-switch" role="group" aria-label="作品形式">
+          <a href="#videos"><svg><use href="#film-play"/></svg>短片 <span></span></a>
+          <a href="#photos"><svg><use href="#layers"/></svg>现场图集 <span></span></a>
+        </div>
         <label class="film-search">
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-          <input type="search" id="film-search" placeholder="搜索项目、类型或交互方式" aria-label="搜索视频作品">
+          <input type="search" id="film-search" placeholder="搜索项目、年份或交互方式" aria-label="搜索作品">
         </label>
       </div>
-      <div id="film-types" role="group" aria-label="按视频类型筛选"></div>
+      <div id="film-types" role="group" aria-label="按作品类型筛选"></div>
       <div class="film-status">
         <p id="film-results" role="status"></p>
         <div>
@@ -119,7 +127,7 @@
         <article>
           <time>2025.06 — 至今</time>
           <div><h3>视辰信息科技（上海）有限公司</h3><h4>Unity / XR 开发工程师</h4>
-            <p>负责元游 MetaTour 的 Unity SDK 框架、编辑器工具和启动器版本流程。参与黄鹤楼 AR 导览、河南省博物院 AR 体验项目的开发及现场联调。</p>
+            <p>负责元游 MetaTour 的 Unity SDK 框架、编辑器工具和启动器版本流程。参与黄鹤楼 AR 导览、河南博物院 AR 体验项目的开发及现场联调。</p>
           </div>
         </article>
         <article>
@@ -157,7 +165,10 @@
       <div class="teaching">
         <h3>高校培训与技术分享</h3>
         <p>为上海电力大学、广西智能制造职业技术学院、上海电子信息职业技术学院和上海交通大学设计学院开展培训，以教师培训为主，也指导学生完成大空间 XR 作品。负责备课、现场授课、产品教程与开发答疑。</p>
-        <a href="https://www.easyar.cn/cases/10062/" target="_blank" rel="noopener noreferrer">上海电力大学课程记录 <svg><use href="#external"/></svg></a>
+        <div class="teaching-links">
+          <a href="#album-teaching" aria-haspopup="dialog"><svg><use href="#layers"/></svg>查看课堂现场</a>
+          <a href="https://www.easyar.cn/cases/10062/" target="_blank" rel="noopener noreferrer">上海电力大学课程记录 <svg><use href="#external"/></svg></a>
+        </div>
       </div>
     </section>
   </main>
@@ -175,11 +186,12 @@
   </footer>
   <dialog id="project" aria-labelledby="project-title">
     <button class="close" aria-label="关闭项目"><svg><use href="#close"/></svg></button>
+    <button id="project-copy" data-copy="" aria-label="复制项目链接"><svg><use href="#copy"/></svg>复制链接</button>
     <div class="detail"></div>
   </dialog>
   <dialog id="reel" aria-labelledby="reel-title">
-    <div class="reel-bar"><h2 id="reel-title">交互作品集锦 · 27 秒</h2><button class="close" aria-label="关闭视频"><svg><use href="#close"/></svg></button></div>
-    <video controls playsinline preload="none" muted aria-label="Vision Pro 手势交互、Web3D、展馆投影与工业 VR 等八段无声演示" poster="assets/films/xr03.webp" src="assets/showreel.mp4"></video>
+    <div class="reel-bar"><h2 id="reel-title">交互作品集锦 · 45 秒</h2><button class="close" aria-label="关闭视频"><svg><use href="#close"/></svg></button></div>
+    <video controls playsinline preload="none" muted aria-label="Vision Pro 手势、互动沙盘、Web3D、人像合成、投影、MR 和工业 VR 等十段无声演示" poster="assets/films/xr03.jpg" src="assets/showreel.mp4"></video>
   </dialog>
   <template id="film-card">
     <a class="card film" aria-haspopup="dialog">
@@ -197,12 +209,14 @@
   <dialog id="film" aria-labelledby="film-title">
     <div class="reel-bar">
       <h2 id="film-title" aria-live="polite"></h2>
-      <button id="film-copy" data-copy="" aria-label="复制短片链接"><svg><use href="#copy"/></svg>复制链接</button>
-      <button class="close" aria-label="关闭短片"><svg><use href="#close"/></svg></button>
+      <button id="film-copy" data-copy="" aria-label="复制作品链接"><svg><use href="#copy"/></svg>复制链接</button>
+      <button class="close" aria-label="关闭作品"><svg><use href="#close"/></svg></button>
     </div>
     <video controls playsinline preload="none" muted aria-labelledby="film-title" aria-describedby="film-caption"></video>
+    <figure id="album-view" hidden></figure>
     <p id="film-error" role="alert" hidden>短片无法播放，请刷新后重试，或联系我获取飞书完整版。</p>
     <p id="film-caption"></p>
+    <div id="related"></div>
     <div class="film-nav">
       <button class="button" id="film-prev"><svg><use href="#arrow"/></svg>上一条</button>
       <span></span>

@@ -229,12 +229,12 @@ nav a[aria-current]::after {
   bottom: 0;
   height: min(91%, 51vw);
   aspect-ratio: 2;
-  background: center/cover url(assets/skyline.webp);
+  background: center/cover url(assets/skyline.jpg);
   mix-blend-mode: screen;
   mask-image: linear-gradient(to right, transparent, #0002 12%, black 36%, black 95%, transparent);
 }
 .stage::after {
-  background: url(assets/ambient.webp) center/cover;
+  background: url(assets/ambient.jpg) center/cover;
   mix-blend-mode: screen;
   opacity: var(--glow, 1);
 }
@@ -750,12 +750,23 @@ dialog::backdrop {
 .detail {
   padding: 38px 42px;
 }
+#project-copy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  float: right;
+  margin: 30px 22px 8px 8px;
+  padding: 5px;
+  color: var(--accent);
+  font-size: 13px;
+}
 .detail .category {
   color: var(--accent);
   font: 13px/1.4 var(--mono);
   letter-spacing: 0.09em;
 }
 .detail h2 {
+  clear: both;
   font-size: clamp(24px, 2.45vw, 34px);
   margin: 8px 0;
 }
@@ -764,10 +775,14 @@ dialog::backdrop {
   margin: 22px 0 6px;
 }
 figure {
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
   margin: 22px 0;
 }
 .picture {
+  grid-column: 1 / -1;
   height: clamp(260px, 45vh, 420px);
   background: #070b11;
   border-radius: 11px;
@@ -787,15 +802,13 @@ figure {
 figcaption {
   color: #a8b9cc;
   font-size: 13px;
-  padding-top: 12px;
-  min-height: 46px;
-  margin-right: 130px;
+  text-wrap: balance;
+}
+figcaption:last-child {
+  grid-column: 1 / -1;
 }
 .controls {
   gap: 10px;
-  position: absolute;
-  right: 0;
-  bottom: 0;
   font: 13px var(--mono);
 }
 .controls button {
@@ -1170,6 +1183,14 @@ figcaption {
   .detail {
     padding: 24px 17px;
   }
+  #project-copy {
+    margin: 17px 13px 5px 7px;
+    font-size: 12px;
+  }
+  .detail .category {
+    font-size: 12px;
+    letter-spacing: normal;
+  }
   .close {
     top: 11px;
     right: 9px;
@@ -1188,7 +1209,6 @@ figcaption {
     width: 35px;
   }
   figcaption {
-    margin-right: 110px;
     font-size: 12px;
   }
   figure {
