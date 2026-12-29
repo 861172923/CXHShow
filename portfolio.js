@@ -6,7 +6,7 @@ const projects = [
     year: '2025 — 至今',
     caption: 'XR 内容制作 SDK 与多设备发布',
     tech: ['Unity SDK', 'HybridCLR', 'EasyAR Mega'],
-    examples: ['henan-hands', 'tower-guide'],
+    examples: ['henan-hands', 'tower-live'],
     intro: '同一条导览路线要在手机和不同品牌的眼镜上运行。内容改动一次，现场的设备也要跟着更新。',
     work: '我负责 Unity SDK 框架、编辑器工具和启动器版本流程。把导航、点位、手势与手柄输入、数字人和语音等能力封装到 SDK，业务脚本可以复用相同的接口。',
     outcome:
@@ -57,9 +57,9 @@ const projects = [
       '三层壁画前，唐宋诗人的数字形象与诗句一同出现',
       '高层观景处，历史画卷与武汉城市实景同屏呈现',
     ],
-    credit: '引路与楼体光影来自我的 Unity 开发录屏。三维实景漫游节选自其域创新的空间采集案例，导览图片来自视+AR 公开报道。',
+    credit: '导览实拍来自视+AR 视频号，图片来自视+AR 公开报道。仙人引路与楼体光影两段开发演示来自我的 Unity 录屏。三维实景漫游节选自其域创新的空间采集案例。',
     sources: [
-      ['视+AR 视频号 · 微信观看', 'https://weixin.qq.com/sph/AToKs7em2q'],
+      ['视+AR 视频号 · 微信观看原片', 'https://weixin.qq.com/sph/AToKs7em2q'],
       ['EasyAR 导览图集', 'https://www.easyar.cn/cases/10089/'],
       ['其域行业应用 · 空间采集与导览', 'https://mp.weixin.qq.com/s/9jmmSXlgrzR7YHqG03BLHw'],
     ],

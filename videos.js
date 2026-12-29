@@ -1,5 +1,6 @@
 const videos = [
   { id: 'henan-hands', project: 'henan', name: '河南博物院 · 文物手势互动', type: 'AR 导览', source: '视+AR 公开实录', keywords: '河南省博 河南省博物院 河南省博物馆 元游 MetaTour EasyAR 虢季甬钟', caption: '敲响铜钟，翻掌埋下温县盟书，再拨动琴弦、将花枝插入瓷瓶。', duration: 23.67 },
+  { id: 'tower-live', project: 'tower', name: '黄鹤楼 · AR 导览现场实拍', type: 'AR 导览', source: '视+AR 视频号', keywords: '黄河楼 元游 MetaTour EasyAR XREAL 古今对照', caption: '跟着骑鹤仙人沿金色路线入楼，看盛唐诗人在壁画前现身。登上五楼，对照《江汉揽胜图》远眺今天的武汉。', duration: 14.8 },
   { id: 'tower-guide', project: 'tower', name: '黄鹤楼 · 骑鹤仙人引路', type: 'AR 导览', source: '开发演示', keywords: '黄河楼 元游 MetaTour EasyAR XREAL Unity 导航 2026', caption: '启动导览，跟随骑鹤仙人沿金色路线前进，转弯、登阶，抵达目标点。', duration: 28.95 },
   { id: 'xr14', keywords: 'BD CIIE 户外 AR 手势测试 进博会 AR 人体演示', name: '进博会 MR 麻醉手术演示', type: 'XR 与空间计算', caption: '碧迪医疗 2022 年数字化展项。实景叠加人体结构，户外手势测试展示手术步骤与结果。', duration: 24.5 },
   { id: 'media13', name: '药明生物展厅影像墙', type: '多媒体交互', caption: '人脸识别框跟随访客，Kinect 提取人像，再合成工厂和城市背景。', duration: 15.5, album: 'wuxi', project: 'wuxi' },
