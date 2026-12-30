@@ -110,6 +110,7 @@
 
   const player = $('#film')
   const video = $('#film video')
+  const voice = $('#film-voice')
   const caption = $('#film-caption')
   const figure = $('#album-view')
   const related = $('#related')
@@ -151,18 +152,41 @@
     links[current].setAttribute('aria-current', 'time')
   }
 
-  caption.onclick = (event) => {
-    const link = event.target.closest('a')
-    if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return
-    event.preventDefault()
+  function playChapter(link) {
     setFilmHash(link.hash)
     video.currentTime = Number(link.dataset.start)
     playVideo()
   }
 
+  caption.onclick = (event) => {
+    const link = event.target.closest('a')
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return
+    event.preventDefault()
+    playChapter(link)
+  }
+
+  function updateVoiceLabel() {
+    voice.querySelector('span').textContent = video.muted || !video.volume ? '听问答原声' : '关闭原声'
+  }
+  video.onvolumechange = updateVoiceLabel
+  voice.onclick = () => {
+    if (!video.muted && video.volume) {
+      video.muted = true
+      return
+    }
+    const active = shown.chapters.findLast(([t]) => video.currentTime >= t)[0]
+    const start = shown.dialogue.includes(active) ? active : shown.dialogue[0]
+    if (!video.volume) video.volume = 1
+    video.muted = false
+    playChapter(caption.querySelector(`[data-start="${start}"]`))
+  }
+
   function display(item, start = 0) {
     shown = item
     video.ontimeupdate = null
+    video.muted = true
+    voice.hidden = !item.dialogue
+    if (item.dialogue) updateVoiceLabel()
     player.classList.remove('portrait')
     $('#film-title').textContent = item.name
     setFilmHash((item.images ? '#album-' : '#film-') + item.id + (start ? '?t=' + start : ''))

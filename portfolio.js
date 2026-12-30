@@ -118,11 +118,12 @@ const projects = [
     year: '2025 CMEF',
     type: '多媒体交互',
     name: 'GE 医疗数字展台',
-    caption: '透明交互屏、裸眼 3D 与 AI 讲解',
-    tech: ['Unity', '裸眼 3D', '多屏交互'],
-    intro: '观众站在转角屏前，虚拟讲解员从屏幕里探出身来。站位和屏幕之间的关系，直接决定立体效果。',
-    work: '我负责展示软件的框架与独立开发，完成展前配置、裸眼 3D 视角校准和 AI 讲解语料调试，并在现场支持运行。',
-    outcome: '数字角色的动作与大屏上的服务流程相互配合，用分步画面讲解医疗设备的服务与保障方案。',
+    cover: 'assets/films/media01.jpg',
+    caption: '观众开口提问，数字人调出大屏讲解',
+    tech: ['裸眼 3D', 'AI 数字人', '体感识别', '多屏联动'],
+    intro: '观众走进感应区，裸眼 3D 数字人从转角屏里探身望向来人。站上地贴，就能开口提问。',
+    work: '我用 Unity 独立开发展台软件，根据体感识别系统提供的观众位置控制数字人的朝向。我把 AI 语音问答接入大屏播放系统，让数字人在问题匹配预设的企业或产品主题时播放对应内容，同时支持控制桌点播。我还负责裸眼 3D 视角校准、问答语料调试和展会现场支持。',
+    outcome: '问「什么是 4C 智服务中心」，数字人一边回答，一边在主屏展示服务概览。追问「什么是呼叫运营中心」，主屏随即切换到报修流程。观众也可以转动控制桌上的旋钮选产品，或点按触屏播放 CT 设备演示。',
     images: [
       '数字讲解员与服务指挥中心大屏联动',
       '设备保障服务的分步讲解',
@@ -172,7 +173,7 @@ cards.innerHTML = projects
     (p) => `
   <a class="card" href="#project-${p.id}" aria-haspopup="dialog" aria-label="查看${p.name}">
     <span class="cover">
-      <img src="${shot(p, 0)}" alt="" loading="lazy">
+      <img src="${p.cover || shot(p, 0)}" alt="" loading="lazy">
       <span class="count">
         ${p.clips.length ? icon('film-play') + p.clips.length + ' 条短片' : ''}
         ${p.images.length > 1 ? icon('layers') + p.images.length + ' 张图' : ''}
@@ -247,6 +248,17 @@ function chapterLinks(clip) {
     </a>`).join('')
 }
 
+function chapterPreview(clip, title, alt) {
+  return `
+    <div class="chapter-preview">
+      <a class="cover" href="#film-${clip.id}" aria-haspopup="dialog" aria-label="播放${clip.name}">
+        <img src="assets/films/${clip.id}.jpg" alt="${alt}">
+        <strong>${icon('film-play')}${title}<span>${clip.duration} 秒</span></strong>
+      </a>
+      <div class="chapters" role="group" aria-label="按章节播放${clip.name}">${chapterLinks(clip)}</div>
+    </div>`
+}
+
 function tourDetail(p) {
   const [client, ...tools] = p.clips.filter((v) => v.project === p.id)
   const cases = p.clips.filter((v) => v.project !== p.id)
@@ -258,13 +270,7 @@ function tourDetail(p) {
   return `
     <p class="tour-subtitle">${p.caption}</p>
     <p class="lead">${p.intro}</p>
-    <div class="tour-main">
-      <a class="cover" href="#film-${client.id}" aria-haspopup="dialog" aria-label="播放元游客户端实录，从登录到导览">
-        <img src="assets/films/${client.id}.jpg" alt="熊猫向导与金色导览路线">
-        <strong>${icon('film-play')}从登录到导览<span>${client.duration} 秒</span></strong>
-      </a>
-      <div class="chapters" role="group" aria-label="按章节播放客户端实录">${chapterLinks(client)}</div>
-    </div>
+    ${chapterPreview(client, '从登录到导览', '熊猫向导与金色导览路线')}
     <div class="tour-heading">
       <h3>制作与分发</h3>
       <a class="album-link" href="#album-tour-tools" aria-haspopup="dialog">${icon('layers')}分发助手截图 · ${p.images.length} 张</a>
@@ -311,13 +317,15 @@ function tourDetail(p) {
 }
 
 function projectDetail(p) {
+  const featured = p.clips.find((clip) => clip.chapters)
   detail.insertAdjacentHTML('beforeend', `
     <p class="lead">${p.intro}</p>
-    <figure></figure>
+    ${featured ? chapterPreview(featured, '现场互动与问答', p.caption) : '<figure></figure>'}
     <div class="tags">${tags(p)}</div>
     <h3>我负责的工作</h3><p>${p.work}</p>
-    <h3>交付效果</h3><p>${p.outcome}</p>`)
-  const clips = p.clips
+    <h3>交付效果</h3><p>${p.outcome}</p>
+    ${featured ? '<figure></figure>' : ''}`)
+  const clips = p.clips.filter((clip) => clip !== featured)
   if (clips.length) {
     const links = document.createElement('div')
     links.className = 'project-films'
@@ -339,7 +347,7 @@ function projectDetail(p) {
       link.innerHTML = icon('layers') + '查看现场照片'
       links.append(link)
     }
-    $('.lead').after(links)
+    detail.querySelector(featured ? '.chapter-preview' : '.lead').after(links)
   }
   showGallery(detail.querySelector('figure'), p.images, (index) => shot(p, index))
   if (p.sources) {

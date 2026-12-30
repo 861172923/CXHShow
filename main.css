@@ -857,7 +857,7 @@ figcaption:last-child {
   color: var(--accent);
   white-space: nowrap;
 }
-.tour-main {
+.chapter-preview {
   display: grid;
   grid-template-columns: 1.74fr 1fr;
   margin-top: 20px;
@@ -866,7 +866,7 @@ figcaption:last-child {
   border: 1px solid var(--line);
   border-radius: 12px;
 }
-.tour-main strong {
+.chapter-preview strong {
   position: absolute;
   inset: auto 0 0;
   padding: 48px 18px 16px;
@@ -876,7 +876,7 @@ figcaption:last-child {
   background: linear-gradient(transparent, #060b12b8 64%, #060b12ed);
   font-size: 18px;
 }
-.tour-main strong svg {
+.chapter-preview strong svg {
   color: #082028;
   background: var(--accent);
   padding: 10px;
@@ -884,7 +884,7 @@ figcaption:last-child {
   height: 40px;
   border-radius: 50%;
 }
-.tour-main strong span {
+.chapter-preview strong span {
   margin-left: auto;
   font-size: 13px;
 }
@@ -920,10 +920,10 @@ figcaption:last-child {
   opacity: 1;
 }
 @media (min-width: 721px) {
-  .tour-main .chapters {
+  .chapter-preview .chapters {
     grid-auto-rows: 1fr;
   }
-  .tour-main .chapters a {
+  .chapter-preview .chapters a {
     padding-block: 4px;
   }
 }
@@ -956,7 +956,7 @@ figcaption:last-child {
   border-radius: 9px;
   margin-bottom: 7px;
 }
-.tour-main a:hover img,
+.chapter-preview a:hover img,
 .tour-demos a:hover img,
 .tour-cases a:hover img {
   transform: scale(1.05);
@@ -1423,16 +1423,16 @@ figcaption:last-child {
       linear-gradient(to right, #0e1621 217px, transparent 277px),
       url(assets/metatour.jpg) right -54px top 40px / 250px auto no-repeat;
   }
-  .tour-main {
+  .chapter-preview {
     grid-template-columns: 1fr;
     margin-top: 16px;
   }
-  .tour-main strong {
+  .chapter-preview strong {
     gap: 9px;
     padding: 36px 12px 11px;
     font-size: 16px;
   }
-  .tour-main strong svg {
+  .chapter-preview strong svg {
     width: 33px;
     height: 33px;
     padding: 8px;

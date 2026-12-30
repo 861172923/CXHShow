@@ -86,6 +86,9 @@
 .project-films {
   gap: 8px;
 }
+.project-films + .tags {
+  margin-top: 16px;
+}
 .project-films a {
   padding: 7px 12px;
   background: #5aefda10;
@@ -147,6 +150,38 @@
   gap: 6px;
   align-items: center;
   padding: 5px;
+}
+#film-voice:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: #60edda1f;
+  color: var(--accent);
+  font-size: 13px;
+  white-space: nowrap;
+}
+#film-voice:not([hidden]) + #film-copy {
+  margin-left: 0;
+}
+#film-voice:hover {
+  color: white;
+}
+@media (max-width: 560px), (max-height: 500px) {
+  #film-voice:not([hidden]) {
+    padding-inline: 7px;
+    font-size: 12px;
+  }
+  #film-voice:not([hidden]) + #film-copy {
+    font-size: 0;
+    gap: 0;
+  }
+  #film-voice:not([hidden]) + #film-copy svg {
+    width: 16px;
+    height: 16px;
+  }
 }
 #film-title {
   text-wrap: balance;
@@ -313,6 +348,11 @@ dialog #notice:not(:empty) {
     padding-block: clamp(3px, 8svh - 37px, 9px);
   }
 }
+@media (min-height: 501px) {
+  #film:not(.portrait):has(.chapters):has(#related:not(:empty)) video {
+    max-height: min(62svh, 90svh - 275px);
+  }
+}
 @media (min-width: 561px) and (max-width: 759px) and (min-height: 501px) {
   #film:has(.chapters) video {
     max-height: min(62svh, 90svh - 270px);
@@ -460,6 +500,9 @@ dialog #notice:not(:empty) {
   }
 }
 @media (max-width: 350px) {
+  #film-voice svg {
+    display: none;
+  }
   .chapters a {
     padding-inline: 3px;
     font-size: 12px;
