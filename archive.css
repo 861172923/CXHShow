@@ -275,6 +275,9 @@ dialog #notice:not(:empty) {
   display: none;
 }
 @media (min-width: 760px) and (min-height: 501px) {
+  #film:not(.portrait) #film-caption.chapters {
+    grid-template-columns: repeat(3, 1fr);
+  }
   #film.portrait[open] {
     display: grid;
     grid-template-columns: minmax(0, auto) 356px;
