@@ -611,6 +611,7 @@ h4 {
   margin: 5px 0 10px;
 }
 .jobs p,
+.job-cases,
 .about-grid p,
 .evidence p,
 .detail p {
@@ -619,6 +620,52 @@ h4 {
   max-width: 48em;
   font-size: 15px;
 }
+.jobs p + p {
+  margin-top: 8px;
+}
+.job-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin-top: 8px;
+}
+.job-links a {
+  color: var(--accent);
+  padding-block: 5px;
+  font-size: 14px;
+}
+.job-links a::after {
+  content: '↗';
+  margin-left: 5px;
+}
+.job-cases {
+  margin: 18px 0 0;
+}
+.job-cases > div {
+  display: grid;
+  grid-template-columns: 8em 1fr;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.job-cases dt {
+  font-weight: 550;
+  color: var(--ink);
+}
+.job-cases dd {
+  margin: 0;
+}
+.job-cases a {
+  color: var(--accent);
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: #60edda66;
+  text-underline-offset: 4px;
+}
+.job-links a:hover,
+.job-cases a:hover {
+  color: white;
+}
 .about-grid {
   display: grid;
   grid-template-columns: 1fr 0.85fr;
@@ -626,13 +673,20 @@ h4 {
 }
 .story p:first-child {
   color: var(--ink);
-  font-size: 21px;
+  font-size: clamp(18px, 2.3vw, 21px);
   font-weight: 550;
   margin-top: -6px;
 }
-.story p + p {
+.story p:not(:first-child) {
   margin-top: 15px;
   font-size: 16px;
+}
+.story h3 {
+  margin-top: 24px;
+  font-size: 18px;
+}
+.story h3 + p {
+  margin-top: 6px;
 }
 .skills h3 {
   font-size: 16px;
@@ -640,6 +694,8 @@ h4 {
 .skills p {
   margin: 4px 0 16px;
   font-size: 14px;
+  text-wrap: balance;
+  word-break: keep-all;
 }
 .evidence {
   display: grid;
@@ -1074,6 +1130,14 @@ figcaption:last-child {
     left: calc(50% + 380px);
   }
 }
+@media (max-width: 1250px) {
+  .summary span:first-child {
+    display: block;
+  }
+  .summary span:last-child {
+    white-space: nowrap;
+  }
+}
 @media (max-width: 1100px) {
   :root {
     --pad: 5vw;
@@ -1086,7 +1150,8 @@ figcaption:last-child {
     left: 74%;
   }
   .summary {
-    max-width: 385px;
+    max-width: 420px;
+    text-wrap: balance;
   }
   .cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1103,7 +1168,21 @@ figcaption:last-child {
     font-size: 11px;
   }
 }
+@media (max-width: 980px) {
+  .job-cases > div {
+    display: block;
+  }
+  .job-cases dt {
+    margin-bottom: 4px;
+  }
+}
 @media (min-width: 721px) and (max-width: 980px) {
+  .jobs article {
+    grid-template-columns: 25% 1fr;
+  }
+  .jobs article > div {
+    padding-left: 26px;
+  }
   .contacts {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1222,10 +1301,9 @@ figcaption:last-child {
   }
   .summary {
     font-size: 15px;
-    max-width: 340px;
+    max-width: 400px;
     margin-top: 12px;
     line-height: 1.8;
-    text-wrap: balance;
   }
   .actions {
     gap: 12px;
@@ -1347,14 +1425,18 @@ figcaption:last-child {
   .evidence h3 {
     font-size: 18px;
   }
-  .story p + p,
+  .story p:not(:first-child),
   .jobs p,
+  .job-cases,
   .evidence p,
   .detail p {
     font-size: 14px;
   }
   h4 {
     font-size: 14px;
+  }
+  .job-links {
+    column-gap: 16px;
   }
   .about-grid {
     display: block;
@@ -1532,9 +1614,6 @@ figcaption:last-child {
 @media (max-width: 389px) {
   .detail:has(.tour-demos) {
     background: none;
-  }
-  .summary br {
-    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
